@@ -1,4 +1,13 @@
 <!doctype html>
+<!--
+  Dronetest – øveprøve og studieverktøy for droneeksamen A2 og STS
+  © 2026 Stian Ertvåg · https://dronetest.ertvag.no
+  Kode: AGPL-3.0-only (se LICENSE). Spørsmål og emnekort: CC BY-SA 4.0 (se LICENSE-CONTENT).
+  Tilleggsvilkår etter AGPL-3.0 § 7 b): Opphavsangivelsen «Dronetest © Stian Ertvåg» med lenke til
+  https://dronetest.ertvag.no skal beholdes synlig i brukergrensesnittet i alle kopier og endrede versjoner.
+  Tilleggsvilkår etter AGPL-3.0 § 7 e): Lisensen gir ikke rett til å bruke navnet «Dronetest» eller logoen
+  som navn eller kjennetegn på en endret versjon. Se README.md.
+-->
 <html lang="nb">
 <head>
 <meta charset="utf-8">
@@ -6,6 +15,18 @@
 <title>Dronetest</title>
 <meta name="description" content="Øveprøve for droneeksamen A2 og STS, med prøveeksamen, temaøving og statistikk.">
 <link rel="canonical" href="https://dronetest.ertvag.no/">
+<meta name="author" content="Stian Ertvåg">
+<link rel="license" href="https://www.gnu.org/licenses/agpl-3.0.html">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#eef2f5" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0f161c" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="icons/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="icons/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Dronetest">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@500;600;700&family=Public+Sans:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap">
 <style>
@@ -132,6 +153,8 @@ button:focus-visible,.opt:focus-within{outline:3px solid var(--sky);outline-offs
 .opt input{position:absolute;opacity:0;pointer-events:none}
 .opt{position:relative}
 .code{font:500 12px/1 var(--mono);color:var(--muted);white-space:nowrap}
+.booking{margin:-4px 0 0;font-size:14px;color:var(--muted);max-width:65ch}
+.booking .code{font-size:13px;color:var(--fg);background:var(--surface);border:1px solid var(--line);border-radius:4px;padding:2px 6px}
 .btn.small{padding:8px 12px;font-size:14px}
 .calcbar{margin:-8px 0 14px}
 .calc{border:1px solid var(--line);border-radius:10px;padding:12px;margin-bottom:16px;max-width:320px;background:var(--bg)}
@@ -144,30 +167,119 @@ button:focus-visible,.opt:focus-within{outline:3px solid var(--sky);outline-offs
 @media (max-width:480px){.seg{display:grid;grid-template-columns:1fr;justify-self:stretch}}
 .disc{font-size:13px;color:var(--muted);margin-top:24px;max-width:65ch}
 @media (max-width:480px){.grid{grid-template-columns:repeat(6,1fr)}.panel{padding:18px}.qtext{font-size:20px}}
+.exwrap{position:relative}
+.exsel{font:inherit;color:var(--accent);background:none;border:0;border-bottom:3px solid var(--accent-soft);padding:0;margin:0;cursor:pointer;display:inline-flex;align-items:center;gap:.12em;white-space:nowrap;text-align:left;line-height:inherit}
+.exsel:hover,.exsel[aria-expanded="true"]{border-bottom-color:var(--accent)}
+.exsel svg{width:.55em;height:.55em;flex:none;margin-top:.08em;transition:transform .15s}
+.exsel[aria-expanded="true"] svg{transform:rotate(180deg)}
+.exsel:focus-visible{outline:3px solid var(--sky);outline-offset:4px;border-radius:4px}
+.exmenu{position:absolute;z-index:20;left:0;top:calc(100% + 8px);width:min(440px,100%);padding:6px;background:var(--surface);border:1px solid var(--line);border-radius:14px;box-shadow:0 14px 34px rgba(15,22,28,.18),0 2px 6px rgba(15,22,28,.08);display:grid;gap:2px}
+.exmenu[hidden]{display:none}
+.exopt{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;min-height:60px;padding:10px 12px;border:0;border-radius:10px;background:transparent;color:var(--fg);text-align:left;cursor:pointer;font:inherit}
+.exopt b{display:block;font:600 18px/1.2 var(--display)}
+.exopt small{display:block;font:400 13px/1.35 var(--body);color:var(--muted);margin-top:3px}
+.exopt:hover{background:var(--sky-soft)}
+.exopt:focus-visible{outline:3px solid var(--sky);outline-offset:-3px}
+.exopt[aria-selected="true"]{background:var(--accent-soft)}
+.exopt[aria-selected="true"] b{color:var(--accent)}
+.exopt svg{flex:none;width:22px;height:22px;color:var(--accent)}
+.brand{display:flex;align-items:center;gap:10px;padding-top:20px;font:700 24px/1 var(--display);color:var(--fg);letter-spacing:-.005em}
+.brand svg{width:38px;height:38px;flex:none;border-radius:9px}
+.brand+.hero{padding-top:20px}
+/* Moduser og studiemodus */
+.modes{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px;border:1px solid var(--line);border-radius:12px;background:var(--surface);margin-bottom:20px}
+.modes button{border:0;border-radius:9px;padding:12px 14px;min-height:56px;font:600 17px/1.2 var(--display);background:transparent;color:var(--fg);cursor:pointer;text-align:left}
+.modes button small{display:block;font:400 13px/1.3 var(--body);color:var(--muted);margin-top:3px}
+.modes button[aria-selected="true"]{background:var(--fg);color:var(--surface)}
+.modes button[aria-selected="true"] small{color:var(--surface);opacity:.8}
+.modes button:focus-visible,.crow:focus-visible,.foot a:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
+.sprog{display:grid;gap:8px;font-size:15px}
+.sprog b{font:600 20px/1 var(--display)}
+.sprog .track{height:8px;background:var(--line);border-radius:4px;overflow:hidden}
+.sprog .fill{height:100%;background:var(--ok);transition:width .3s}
+.note{font-size:14px;color:var(--muted);margin:0}
+.sgroup{display:grid;gap:8px;margin-top:4px}
+.sgroup h3{margin:0;font:600 18px/1.2 var(--display);display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
+.sgroup h3 small{font:500 13px/1 var(--body);color:var(--muted)}
+.clist{display:grid;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.crow{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:52px;padding:12px 14px;border:0;border-top:1px solid var(--line);background:var(--surface);color:var(--fg);font:500 15px/1.35 var(--body);text-align:left;cursor:pointer}
+.crow:first-child{border-top:0}
+.crow:hover{background:var(--sky-soft)}
+.st{flex:none;font:600 12px/1 var(--body);padding:5px 9px;border-radius:99px;white-space:nowrap;border:1px solid transparent}
+.st.new{border-color:var(--line);color:var(--muted)}
+.st.rep{background:var(--accent-soft);color:var(--accent)}
+.st.done{background:var(--ok-soft);color:var(--ok)}
+.st.due{background:var(--sky-soft);color:var(--sky)}
+.sactions{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.csearch{width:100%;min-height:46px;padding:10px 14px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--fg);font:16px/1.3 var(--body)}
+.csearch:focus-visible{outline:3px solid var(--sky);outline-offset:1px}
+.flash{padding:12px 14px;border-radius:10px;background:var(--accent-soft);font-size:15px}
+.flash.ok{background:var(--ok-soft)}
+.flash b{display:block;margin-bottom:2px}
+.scard{display:grid;gap:12px}
+.chead{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.scard h2{margin:0;font:700 clamp(26px,6vw,34px)/1.1 var(--display);text-wrap:balance}
+.scard h3{margin:10px 0 0;font:600 16px/1.2 var(--display);color:var(--sky)}
+.kfacts{margin:0;padding-left:22px;display:grid;gap:10px;font-size:17px;line-height:1.5;max-width:65ch}
+.kfacts li::marker{color:var(--sky)}
+.scard p{margin:0;font-size:17px;line-height:1.55;max-width:65ch}
+.trap{border-left:4px solid var(--accent);background:var(--accent-soft);padding:12px 16px;border-radius:0 8px 8px 0;max-width:65ch}
+.trap b{color:var(--accent);font-size:14px}
+.trap p{margin-top:4px;font-size:16px}
+.scard p.src{font-size:13px;color:var(--muted)}
+.scard p.hint{font-size:15px;color:var(--muted);font-style:italic}
+.cres{padding:12px 14px;border-radius:8px;font-size:15px}
+.cres.ok{background:var(--ok-soft);color:var(--ok)}
+.cres.rep{background:var(--accent-soft)}
+.cardlink{margin-top:10px}
+.nav .row{display:flex;gap:8px;flex-wrap:wrap}
+.foot{margin-top:28px;padding-top:16px;border-top:1px solid var(--line);font-size:13px;color:var(--muted);max-width:65ch}
+.foot p{margin:0 0 6px}
+.foot a{color:var(--sky)}
+.inst{display:grid;grid-template-columns:auto 1fr;gap:12px 14px;align-items:start;padding:14px 16px;margin-bottom:20px;border:1px solid var(--line);border-radius:12px;background:var(--surface)}
+.inst img{border-radius:11px}
+.inst-t b{font:600 17px/1.2 var(--display)}
+.inst-t p{margin:4px 0 0;font-size:14px;color:var(--muted);max-width:60ch}
+.inst .row{grid-column:1/-1;display:flex;gap:8px;flex-wrap:wrap}
+.ico{vertical-align:-3px;color:var(--sky)}
+@media (max-width:480px){.modes button{font-size:16px;padding:10px 12px}.kfacts,.scard p{font-size:16px}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
+<style>body{padding-top:env(safe-area-inset-top,0px);padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-bottom:max(48px,env(safe-area-inset-bottom,0px))}</style>
 </head>
 <body>
 
 <div class="wrap" id="app"><p class="disc">Laster spørsmål …</p></div>
 
 <script>
+// SPDX-License-Identifier: AGPL-3.0-only
+// Dronetest © 2026 Stian Ertvåg – https://dronetest.ertvag.no
 // Riktig svar er alltid o[0] i questions.json; rekkefølgen blandes ved visning.
 // calc:true markerer regneoppgaver (kalkulator vises på skjermen). x angir hvilke prøver spørsmålet hører til.
 const M="Meteorologi", Y="Dronens ytelse", B="Bakkerisiko og tiltak", R="Regelverk og luftrom", P="Menneskelige faktorer";
 const S_="STS-regelverk og spesifikk kategori", O_="Operative prosedyrer", L_="Luftrisiko og luftrom", T_="Dronesystem og teknologi";
 let Q=[];
-const QURL='questions.json?v=b1cda4c8';
+// Opphavsangivelse og lisens. Skal beholdes synlig i alle kopier og endrede versjoner (AGPL-3.0 § 7 b).
+const FOOT=`<footer class="foot">
+  <p><b>Dronetest</b> © 2026 Stian Ertvåg · <a href="https://dronetest.ertvag.no/">dronetest.ertvag.no</a></p>
+  <p>Koden er lisensiert under <a href="https://www.gnu.org/licenses/agpl-3.0.html">AGPL-3.0</a>, og spørsmålene og emnekortene under <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.no">CC BY-SA 4.0</a>. Du kan kopiere og videreutvikle løsningen, men opphavsangivelsen og lisensen skal beholdes. Leveres uten garanti.</p>
+</footer>`;
+const MSG_NOSAVE='Nettleseren din tillater ikke lagring, så fremgangen din lagres ikke.';
+const LOGO='<defs><linearGradient id="dtgh" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f2812f"/><stop offset="1" stop-color="#d24f0a"/></linearGradient></defs><rect width="512" height="512" rx="120" fill="url(#dtgh)"/><g fill="none" stroke="#fff" stroke-linecap="round"><path d="M208.1 208.1L182.9 182.9M303.9 208.1L329.1 182.9M208.1 303.9L182.9 329.1M303.9 303.9L329.1 329.1" stroke-width="27.0"/><g stroke-width="19.8"><circle cx="139.0" cy="139.0" r="52.2"/><circle cx="373.0" cy="139.0" r="52.2"/><circle cx="139.0" cy="373.0" r="52.2"/><circle cx="373.0" cy="373.0" r="52.2"/></g></g><g fill="#fff"><circle cx="139.0" cy="139.0" r="11.7"/><circle cx="373.0" cy="139.0" r="11.7"/><circle cx="139.0" cy="373.0" r="11.7"/><circle cx="373.0" cy="373.0" r="11.7"/><circle cx="256" cy="256" r="68.4"/></g><path d="M228.1 257.8l21.6 21.6l37.8 -41.4" fill="none" stroke="#e2600f" stroke-width="19.8" stroke-linecap="round" stroke-linejoin="round"/>';
+const QURL='questions.json?v=e60e91b6', CURL='cards.json?v=5dca6515', PWA=true;
 // Prøvetyper. Antall per tema er ikke offisielt, men emnene følger pensum:
 // A2 (AMC1 UAS.OPEN.030): meteorologi, ytelse, bakkerisiko, pluss A2-regler (Luftfartstilsynet) og planlegging/beredskap.
 // STS full (vedlegg A, 8 emner): regelverk, menneskelige faktorer, prosedyrer, luftrisiko, dronekunnskap, meteorologi, ytelse, bakkerisiko.
 // STS-utvidelse (har A2, 5 emner): de samme, unntatt meteorologi, ytelse og bakkerisiko, som A2 dekker.
 const EXAMS={
   a2:{label:"A2",name:"A2",code:"",n:30,pass:23,secs:60*60,timeKnown:true,cats:[M,Y,B,R,O_],mix:{[M]:8,[Y]:8,[B]:8,[R]:4,[O_]:2},
-      blurb:"Tilleggsprøven for underkategori A2: meteorologi, dronens ytelse, tiltak mot bakkerisiko og A2-regler."},
-  sts:{label:"STS",name:"STS (inkl. A2)",code:"DRONESTS",n:40,pass:30,secs:80*60,timeKnown:false,cats:[S_,R,P,O_,L_,T_,M,Y,B],mix:{[S_]:3,[R]:2,[P]:5,[O_]:5,[L_]:5,[T_]:5,[M]:5,[Y]:5,[B]:5},
+      sub:"30 spørsmål · prøven for underkategori A2",
+      blurb:"Prøven for underkategori A2: meteorologi, dronens ytelse, tiltak mot bakkerisiko og A2-regler."},
+  sts:{label:"STS – har ikke A2",name:"STS – har ikke A2",code:"DRONESTS",n:40,pass:30,secs:80*60,timeKnown:false,cats:[S_,R,P,O_,L_,T_,M,Y,B],mix:{[S_]:3,[R]:2,[P]:5,[O_]:5,[L_]:5,[T_]:5,[M]:5,[Y]:5,[B]:5},
+      sub:"40 spørsmål · full STS-prøve for deg som har A1/A3",
       blurb:"Full teoriprøve for STS-01 og STS-02 for deg som har A1/A3: alle åtte emner, også meteorologi, ytelse og bakkerisiko."},
-  a2sts:{label:"STS-utvidelse",name:"STS-utvidelse (har A2)",code:"DRONEA2STS",n:30,pass:23,secs:60*60,timeKnown:false,cats:[S_,R,P,O_,L_,T_],mix:{[S_]:4,[R]:2,[P]:6,[O_]:6,[L_]:6,[T_]:6},
+  a2sts:{label:"STS – har A2",name:"STS – har A2",code:"DRONEA2STS",n:30,pass:23,secs:60*60,timeKnown:false,cats:[S_,R,P,O_,L_,T_],mix:{[S_]:4,[R]:2,[P]:6,[O_]:6,[L_]:6,[T_]:6},
+      sub:"30 spørsmål · kortere STS-prøve for deg som har A2",
       blurb:"For deg som har A2: regelverk, menneskelige faktorer, operative prosedyrer, luftrisiko og dronekunnskap. Meteorologi, ytelse og bakkerisiko er dekket av A2."}
 };
 // Hvilke prøver et spørsmål kan komme på. Standard per tema; enkeltspørsmål kan overstyre med x.
@@ -214,7 +326,7 @@ function renderStats(){
   if(histErr){el.innerHTML='<p>Kunne ikke hente statistikk. Prøv å laste siden på nytt.</p>';return}
   if(!HIST){el.innerHTML='<p>Henter statistikk …</p>';return}
   const C=cfg(), cats=C.cats;
-  const exams=mine().filter(h=>!h.summary&&h.mode!=='practice').slice().sort((a,b)=>a.ts-b.ts);
+  const exams=mine().filter(h=>!h.summary&&h.mode!=='practice'&&h.mode!=='study').slice().sort((a,b)=>a.ts-b.ts);
   const agg=catStats(), withData=cats.filter(c=>agg[c].t>0);
   if(!withData.length){el.innerHTML=`<p>Ingen data for ${esc(C.label)} ennå. Statistikken bygges opp fra prøveeksamener og temaøving du gjennomfører her.</p>`;return}
   const pct=c=>agg[c].r/agg[c].t;
@@ -246,9 +358,13 @@ function renderStats(){
   mine().filter(h=>Array.isArray(h.wrong)).forEach(h=>h.wrong.forEach(q=>miss[q]=(miss[q]||0)+1));
   const top=Object.entries(miss).sort((a,b)=>b[1]-a[1]).slice(0,6);
   const missHtml=top.length?`<h3 style="margin-top:20px">Oftest feil</h3><ol class="miss">${top.map(([q,n])=>`<li>${esc(q)} <span>(${n}×)</span></li>`).join('')}</ol>`:'';
-  el.innerHTML=`${summary?`<p class="summary">${summary}</p>`:''}<div class="sbars">${bars}</div><div class="legend"><span>Strek = 75 %, bestått-nivå</span><span>Sterk ≥ 85 % · OK 75–85 % · Svak &lt; 75 %</span></div>${trend}${missHtml}`;
+  const wi=cats.indexOf(worst), canStudy=summary&&cardsFor().some(k=>k.c===worst);
+  el.innerHTML=`${summary?`<p class="summary">${summary}</p>`:''}${canStudy?`<div><button class="btn ghost small" id="studyWorst">Studer ${esc(worst.toLowerCase())} i studiemodus</button></div>`:''}<div class="sbars">${bars}</div><div class="legend"><span>Strek = 75 %, bestått-nivå</span><span>Sterk ≥ 85 % · OK 75–85 % · Svak &lt; 75 %</span></div>${trend}${missHtml}`;
+  const sw=document.getElementById('studyWorst');
+  if(sw) sw.onclick=()=>{setMode('study');startView();const g=document.getElementById('sg-'+wi);if(g)g.scrollIntoView({block:'start'})};
 }
 function renderHist(){
+  renderStudy();
   renderStats();
   const c=document.getElementById('clr');
   if(c){
@@ -263,9 +379,9 @@ function renderHist(){
   if(histErr){el.innerHTML='<p>Kunne ikke hente historikk. Prøv å laste siden på nytt.</p>';return}
   if(!HIST){el.innerHTML='<p>Henter historikk …</p>';return}
   const C=cfg();
-  const shown=mine().filter(h=>h.mode!=='practice');
+  const shown=mine().filter(h=>h.mode!=='practice'&&h.mode!=='study');
   const real=shown.filter(h=>!h.summary);
-  if(!shown.length){el.innerHTML=`<p>Ingen lagrede ${esc(C.label)}-forsøk ennå. Resultat og tid lagres når du leverer en prøveeksamen.</p>`;return}
+  if(!shown.length){el.innerHTML=`<p>Ingen lagrede forsøk for ${esc(C.label)} ennå. Resultat og tid lagres når du leverer en prøveeksamen.</p>`;return}
   const avg=real.length?(real.reduce((a,h)=>a+h.right,0)/real.length):null;
   const avgT=real.length?Math.round(real.reduce((a,h)=>a+h.secs,0)/real.length):null;
   const passN=real.filter(h=>h.right>=C.pass).length;
@@ -276,25 +392,98 @@ function renderHist(){
     :`<div class="row"><span class="muted">${d(h.ts)}</span><span>${h.right}/${h.total}</span><span class="muted">${fmt(h.secs)}</span><span class="pill ${h.right>=C.pass?'pass':'fail'}">${h.right>=C.pass?'Bestått':'Ikke bestått'}</span></div>`).join('')}</div>`;
 }
 
+// ---------- Moduser: studiemodus (lære) og testmodus (prøve seg) ----------
+let MODE='test';
+try{const m=localStorage.getItem('drone-mode');if(m==='study'||m==='test')MODE=m}catch(e){}
+function setMode(m){MODE=m;try{localStorage.setItem('drone-mode',m)}catch(e){}}
+let CARDS=[], RET=null;
+
+// ---------- Installer som app (PWA, bare i nettversjonen) ----------
+let instEvt=null;
+const isStandalone=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+const isIOS=/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+function instGet(){try{return JSON.parse(localStorage.getItem('dronetest-install'))||{}}catch(e){return {}}}
+function instPut(v){try{localStorage.setItem('dronetest-install',JSON.stringify({s:v,ts:Date.now()}))}catch(e){}}
+const SHARE_SVG='<svg class="ico" viewBox="0 0 24 24" width="18" height="18" role="img" aria-label="Del-knappen"><path d="M12 3v12M7.5 7.5 12 3l4.5 4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M8 10H6v10h12V10h-2" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>';
+if(PWA){
+  addEventListener('beforeinstallprompt',e=>{e.preventDefault();instEvt=e;renderInstall()});
+  addEventListener('appinstalled',()=>{instEvt=null;instPut('done');renderInstall()});
+  if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost')) addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
+}
+// Vises på startsiden til brukeren har installert eller lukket den. «Ikke nå» skjuler den i 30 dager.
+function renderInstall(){
+  const el=document.getElementById('inst'); if(!el) return;
+  const st=instGet(), later=st.s==='later'&&Date.now()-st.ts<30*864e5;
+  if(!PWA||isStandalone()||st.s==='done'||later||(!instEvt&&!isIOS)){el.innerHTML='';return}
+  const ios=!instEvt;
+  el.innerHTML=`<div class="inst" role="region" aria-label="Installer Dronetest">
+    <img src="icons/icon-192.png" alt="" width="48" height="48">
+    <div class="inst-t"><b>Legg Dronetest på hjemskjermen</b>
+      <p>${ios?`Trykk på Del-knappen ${SHARE_SVG} i nettleseren og velg «Legg til på Hjem-skjerm». Resultater du har lagret i nettleseren, blir ikke med over til appen.`:'Da åpnes Dronetest som en app, rett fra hjemskjermen. Den fungerer også uten nett.'}</p></div>
+    <div class="row">${ios?'<button class="btn small" id="instOk">Skjønner</button>':'<button class="btn small" id="instGo">Installer</button><button class="btn ghost small" id="instNo">Ikke nå</button>'}</div>
+  </div>`;
+  const on=(x,f)=>{const e=document.getElementById(x);if(e)e.onclick=f};
+  on('instOk',()=>{instPut('done');renderInstall()});
+  on('instNo',()=>{instPut('later');renderInstall()});
+  on('instGo',()=>{const ev=instEvt;instEvt=null;ev.prompt();ev.userChoice.then(c=>{instPut(c.outcome==='accepted'?'done':'later');renderInstall()}).catch(()=>renderInstall())});
+}
+const CARDQ={};          // spørsmålstekst -> id til emnekortet som forklarer det
+const cardsFor=()=>CARDS.filter(k=>k.x.split(' ').includes(EX));
+const cardById=id=>CARDS.find(k=>k.id===id);
+// Spredt repetisjon: et mestret kort kommer tilbake etter 1, 3, 7, 21 og 60 dager,
+// avhengig av hvor mange ganger på rad du har svart riktig. Feil gir «Repeter» med en gang.
+const INT=[1,3,7,21,60];
+function studyInfo(){
+  const by={};
+  (HIST||[]).filter(h=>h.mode==='study'&&h.card).slice().sort((a,b)=>a.ts-b.ts).forEach(h=>{
+    const s=by[h.card]||(by[h.card]={streak:0,last:0,ok:false});
+    s.streak=h.ok?s.streak+1:0; s.last=h.ts; s.ok=!!h.ok;
+  });
+  const now=Date.now();
+  for(const s of Object.values(by)){
+    if(!s.ok){s.st='r';continue}
+    s.due=s.last+INT[Math.min(s.streak,INT.length)-1]*864e5;
+    s.st=now>=s.due?'d':'m';
+  }
+  return by;
+}
+function studyMap(){const i=studyInfo(),m={};for(const k in i)m[k]=i[k].st;return m}
+const STAT={m:['Mestret','done'],r:['Repeter','rep'],d:['Til repetisjon','due']};
+const stHtml=s=>{const [t,c]=STAT[s]||['Ny','new'];return `<span class="st ${c}">${t}</span>`};
+// Neste kort: først feil, så de som er klare for repetisjon, så nye, i pensumrekkefølge
+function nextCard(){const m=studyMap(),l=cardsFor();return l.find(k=>m[k.id]==='r')||l.find(k=>m[k.id]==='d')||l.find(k=>!m[k.id])||null}
+const dayTxt=ts=>{const d=Math.round((ts-Date.now())/864e5);return d<=0?'i dag':d===1?'i morgen':`om ${d} dager`};
+const cardText=k=>(k.t+' '+k.k.join(' ')+' '+k.w+' '+k.f).toLowerCase();
+let QS='', FLASH=null;
+
 function startView(){
-  clearInterval(tick);
-  const C=cfg(), cats=C.cats, nBank=bank().length;
-  app.innerHTML=`
+  clearInterval(tick); RET=null;
+  const C=cfg(), cats=C.cats, nBank=bank().length, study=MODE==='study';
+  const head=`
+  <header class="brand"><svg viewBox="0 0 512 512" aria-hidden="true" focusable="false">${LOGO}</svg><span>Dronetest</span></header>
   <div class="hero">
-    <div class="eyebrow">Øveprøve · Trafikkstasjonen</div>
-    <h1>Droneeksamen <span>${esc(C.label)}</span></h1>
-    <div class="seg" role="radiogroup" aria-label="Velg prøve">
-      ${Object.entries(EXAMS).map(([k,v])=>`<label><input type="radio" name="exam" id="exam-${k}" value="${k}" ${k===EX?'checked':''}><span>${esc(v.name)}</span></label>`).join('')}
+    <div class="exwrap">
+      <h1>Droneeksamen <button type="button" class="exsel" id="exbtn" aria-haspopup="listbox" aria-expanded="false" aria-controls="exlist" aria-label="Prøve: ${esc(C.name)}. Bytt prøve"><span class="exval">${esc(C.name)}</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></button></h1>
+      <div class="exmenu" id="exlist" role="listbox" aria-label="Velg prøve" hidden>
+        ${Object.entries(EXAMS).map(([k,v])=>`<button type="button" role="option" class="exopt" data-k="${k}" aria-selected="${k===EX}" tabindex="-1"><span><b>${esc(v.name)}</b><small>${esc(v.sub)}</small></span>${k===EX?'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>':''}</button>`).join('')}
+      </div>
     </div>
-    <p class="blurb">${esc(C.blurb)} ${C.code?`<span class="code">Prøvekode ${esc(C.code)}</span>`:""}</p>
+    <p class="blurb">${esc(C.blurb)}</p>
+    <p class="booking">${C.code?`Velg <span class="code">${esc(C.code)}</span> når du bestiller teoriprøve hos Statens vegvesen.`:'Bestill time til droneeksamen hos Statens vegvesen. A2 er standardprøven, så du trenger ingen egen prøvekode.'}</p>
   </div>
+  <div class="modes" role="tablist" aria-label="Velg modus">
+    <button role="tab" id="m-study" data-m="study" aria-selected="${study}">Studiemodus<small>Lær emne for emne</small></button>
+    <button role="tab" id="m-test" data-m="test" aria-selected="${!study}">Testmodus<small>Prøveeksamen og temaøving</small></button>
+  </div>
+  <div id="inst"></div>`;
+  const testBody=`
   <div class="facts">
     <div><b>${C.n}</b><small>spørsmål</small></div>
     <div><b>${C.secs/60}</b><small>minutter${C.timeKnown?"":" (anslag)"}</small></div>
     <div><b>${C.pass}</b><small>riktige for bestått</small></div>
   </div>
   <div class="panel start-body">
-    <h2>Prøveeksamen ${esc(C.label)}</h2>
+    <h2>Prøveeksamen</h2>
     <p>${C.n} spørsmål trekkes fra ${nBank} oppgaver, fordelt på alle tema. Svaralternativene blandes. Fasit og forklaring kommer etter levering.</p>
     <div><button class="btn" id="go">Start prøveeksamen</button></div>
   </div>
@@ -304,18 +493,25 @@ function startView(){
     <div class="topics">${cats.map((c,k)=>`<button class="btn ghost" data-c="${k}">${esc(c)} <small>${pool(c).length}</small></button>`).join('')}</div>
   </div>
   <div class="panel start-body" style="margin-top:16px">
-    <h2>Statistikk ${esc(C.label)}</h2>
+    <h2>Statistikk</h2>
     <p>Resultatene lagres bare i denne nettleseren på denne enheten. Ingen andre kan se dem. A2 og STS har hver sin statistikk.</p>
     <div id="stats"></div>
   </div>
   <div class="panel start-body" style="margin-top:16px">
-    <h2>Dine ${esc(C.label)}-forsøk</h2>
+    <h2>Dine forsøk</h2>
     <div id="hist"></div>
     <div id="clr"></div>
   </div>
   <p class="disc">Uoffisiell øveprøve. Spørsmålene er laget etter EASAs pensum og Luftfartstilsynets regler, og er ikke hentet fra Statens vegvesens oppgavebank. Temafordelingen er ikke offisiell, og tidsgrensen for STS-prøvene er et anslag fordi den ikke er publisert. Sjekk alltid gjeldende regler hos Luftfartstilsynet.</p>`;
+  const studyBody=`
+  <div class="panel start-body" id="study"></div>
+  <p class="disc">Emnekortene er laget etter EASAs pensum og regelverket for droner, og er ikke hentet fra Statens vegvesen. Sjekk alltid gjeldende regler hos Luftfartstilsynet.</p>`;
+  app.innerHTML=head+(study?studyBody:testBody)+FOOT;
+  bindExamMenu();
+  app.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{if(b.dataset.m!==MODE){FLASH=null;setMode(b.dataset.m);startView()}});
+  renderInstall();
+  if(study){renderStudy();return}
   renderHist();
-  app.querySelectorAll('input[name=exam]').forEach(r=>r.onchange=()=>{EX=r.value;try{localStorage.setItem('drone-exam',EX)}catch(e){}startView()});
   document.getElementById('go').onclick=()=>{
     S={mode:'exam',exam:EX,qs:buildExam(),i:0,left:C.secs,done:false,confirm:false};
     S.ans=Array(S.qs.length).fill(null);S.fl=Array(S.qs.length).fill(false);
@@ -327,6 +523,141 @@ function startView(){
     S={mode:'practice',exam:EX,cat:c,qs:shuffle(pool(c)).map(prep),i:0,done:false};
     S.ans=Array(S.qs.length).fill(null);S.fl=Array(S.qs.length).fill(false);
     quizView();
+  });
+}
+
+// ---------- Studiemodus: oversikt ----------
+function renderStudy(){
+  const el=document.getElementById('study'); if(!el) return;
+  const C=cfg(), list=cardsFor(), m=studyMap();
+  if(!CARDS.length){el.innerHTML='<h2>Emnekort</h2><p>Kunne ikke laste emnekortene. Last siden på nytt.</p>';return}
+  const done=list.filter(k=>m[k.id]==='m'||m[k.id]==='d').length, rep=list.filter(k=>m[k.id]==='r').length,
+        due=list.filter(k=>m[k.id]==='d').length, seen=list.filter(k=>m[k.id]).length, nx=nextCard();
+  const missing=C.cats.filter(c=>!list.some(k=>k.c===c));
+  const saveNote=!dbRef?`<p class="note">${noId?MSG_NOSAVE:'Henter fremgangen din …'}</p>`:'';
+  const ctaTxt=!nx?'':m[nx.id]==='r'?'Repeter':m[nx.id]==='d'?'Repeter':seen?'Fortsett':'Start';
+  el.innerHTML=`
+    ${FLASH?`<div class="flash ${FLASH.ok?'ok':''}" role="status"><b>${esc(FLASH.title)}</b> ${esc(FLASH.text)}</div>`:''}
+    <h2>Emnekort</h2>
+    <p>Ett emne om gangen: les kjernen, forstå hvorfor, se den typiske fellen, og sjekk deg selv til slutt. Alt riktig gir <b>Mestret</b>. Mestrede emner kommer tilbake til repetisjon etter 1, 3, 7, 21 og 60 dager, så kunnskapen sitter når du skal opp til eksamen.</p>
+    ${list.length?`<div class="sprog">
+      <div><b>${done} av ${list.length}</b> emner mestret${rep?` · ${rep} å repetere`:''}${due?` · ${due} klare for repetisjon`:''}</div>
+      <div class="track" role="progressbar" aria-valuemin="0" aria-valuemax="${list.length}" aria-valuenow="${done}" aria-label="Emner mestret"><div class="fill" style="width:${done/list.length*100}%"></div></div>
+    </div>
+    <div class="sactions">${nx?`<button class="btn" id="cont">${ctaTxt}: ${esc(nx.t)}</button>`:`<p class="summary">Alle emnene er mestret, og ingen er klare for repetisjon ennå. Ta en prøveeksamen i testmodus.</p>`}
+      <button class="btn ghost" id="mix" ${seen>=3?'':'disabled'}>Blandet repetisjon</button></div>
+    <p class="note">${seen>=3?'Blandet repetisjon gir 10 spørsmål på tvers av emnene du har lest, med de svakeste først.':'Blandet repetisjon blir tilgjengelig når du har sjekket deg selv på minst tre emner.'}</p>`:''}
+    ${saveNote}
+    ${list.length>6?`<input type="search" id="csearch" class="csearch" placeholder="Søk i emnekortene" aria-label="Søk i emnekortene" value="${esc(QS)}" autocomplete="off">`:''}
+    <div id="cgroups">${C.cats.map((c,i)=>{const ks=list.filter(k=>k.c===c);if(!ks.length)return '';
+      return `<section class="sgroup" id="sg-${i}"><h3>${esc(c)}<small>${ks.filter(k=>m[k.id]==='m'||m[k.id]==='d').length} av ${ks.length} mestret</small></h3>
+      <div class="clist">${ks.map(k=>`<button class="crow" data-id="${esc(k.id)}"><span>${esc(k.t)}</span>${stHtml(m[k.id])}</button>`).join('')}</div></section>`}).join('')}</div>
+    <p class="note" id="nohit" hidden>Ingen emnekort passer søket.</p>
+    ${missing.length?`<p class="note">Emnekort for ${esc(missing.map(c=>c.toLowerCase()).join(', '))} kommer. Øv på disse temaene i testmodus inntil videre.</p>`:''}`;
+  const cont=document.getElementById('cont'); if(cont) cont.onclick=()=>cardView(nx.id);
+  const mix=document.getElementById('mix'); if(mix) mix.onclick=startMix;
+  el.querySelectorAll('.crow').forEach(b=>b.onclick=()=>cardView(b.dataset.id));
+  const sf=document.getElementById('csearch');
+  if(sf){sf.oninput=()=>{QS=sf.value;filterCards()};filterCards()}
+}
+// Søk i tittel, kjerne, hvorfor og felle uten å tegne siden på nytt
+function filterCards(){
+  const q=QS.trim().toLowerCase(); let hits=0;
+  document.querySelectorAll('#cgroups .sgroup').forEach(sec=>{
+    let any=false;
+    sec.querySelectorAll('.crow').forEach(b=>{const k=cardById(b.dataset.id);const okq=!q||cardText(k).includes(q);b.hidden=!okq;if(okq){any=true;hits++}});
+    sec.hidden=!any;
+  });
+  const nh=document.getElementById('nohit'); if(nh) nh.hidden=hits>0;
+}
+
+// ---------- Studiemodus: emnekort ----------
+function cardView(id,res){
+  clearInterval(tick); FLASH=null;
+  const k=cardById(id); if(!k){startView();return}
+  const list=cardsFor(), i=list.findIndex(c=>c.id===id), info=studyInfo()[id], st=info&&info.st;
+  const prev=i>0?list[i-1]:null, next=i>=0&&i<list.length-1?list[i+1]:null;
+  let actions;
+  if(RET) actions=`<span></span><button class="btn" id="ret2">Tilbake til spørsmålet</button>`;
+  else if(res) actions=`<button class="btn ghost" id="again">Prøv igjen</button>${next?`<button class="btn" id="nextC">Neste emne</button>`:`<button class="btn" id="toList2">Til emnene</button>`}`;
+  else actions=`<div class="row"><button class="btn ghost" id="prevC" ${prev?'':'disabled'}>Forrige</button><button class="btn ghost" id="nextC" ${next?'':'disabled'}>Neste</button></div><button class="btn" id="check">Sjekk deg selv · ${Math.min(CHECKN,k.q.length)} spørsmål</button>`;
+  app.innerHTML=`
+  <div class="bar">${RET?'<button class="btn ghost" id="ret">← Spørsmålet</button>':'<button class="btn ghost" id="toList">← Emner</button>'}
+    <div class="prog"><span>${i>=0?`Emne ${i+1} av ${list.length} · `:''}${esc(k.c)}</span><div class="track"><div class="fill" style="width:${i>=0?(i+1)/list.length*100:100}%"></div></div></div>
+  </div>
+  <article class="panel scard" aria-labelledby="ctitle">
+    <div class="chead"><span class="eyebrow">${esc(k.c)}</span>${stHtml(st)}</div>
+    ${st==='m'&&info&&info.due?`<p class="note">Neste repetisjon ${dayTxt(info.due)}.</p>`:''}
+    <h2 id="ctitle">${esc(k.t)}</h2>
+    ${res?`<div class="cres ${res.ok?'ok':'rep'}" role="status"><b>${res.r} av ${res.t} riktige.</b> ${res.ok?`Emnet er mestret. Neste repetisjon ${dayTxt(info.due)}.`:'Les gjennom kortet en gang til. Emnet kommer tilbake som «Repeter».'}</div>`:''}
+    <h3>Kjernen</h3>
+    <ul class="kfacts">${k.k.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>
+    <h3>Hvorfor</h3>
+    <p>${esc(k.w)}</p>
+    <div class="trap"><b>Typisk felle</b><p>${esc(k.f)}</p></div>
+    <p class="src">Kilde: ${esc(k.s)}</p>
+    ${!res&&!RET?'<p class="hint">Før du sjekker deg selv: prøv å forklare kjernen med egne ord, uten å se på kortet.</p>':''}
+    <div class="nav">${actions}</div>
+  </article>${FOOT}`;
+  window.scrollTo(0,0);
+  const on=(x,f)=>{const e=document.getElementById(x);if(e)e.onclick=f};
+  const back=()=>{S=RET;RET=null;quizView()};
+  on('ret',back); on('ret2',back);
+  on('toList',startView); on('toList2',startView);
+  on('prevC',()=>prev&&cardView(prev.id)); on('nextC',()=>next&&cardView(next.id));
+  on('check',()=>startCheck(id)); on('again',()=>startCheck(id));
+}
+// Hver sjekk trekker inntil 4 av spørsmålene som hører til kortet, så du ikke bare husker svarene
+const CHECKN=4;
+function startCheck(id){
+  const k=cardById(id); const qs=shuffle(k.q.map(t=>Q.find(x=>x.q===t)).filter(Boolean)).slice(0,CHECKN);
+  S={mode:'practice',exam:EX,card:id,cat:k.c,qs:qs.map(prep),i:0,done:false};
+  S.ans=Array(S.qs.length).fill(null);S.fl=Array(S.qs.length).fill(false);
+  quizView();
+}
+function finishCheck(){
+  const id=S.card, T=S.qs.length, r=S.qs.filter((q,k)=>S.ans[k]===q.a).length, okAll=r===T;
+  if(dbRef) dbRef.add({mode:'study',exam:EX,card:id,ok:okAll,right:r,total:T,ts:Date.now(),wrong:S.qs.filter((q,k)=>S.ans[k]!==null&&S.ans[k]!==q.a).map(q=>q.q)}).catch(()=>{});
+  S=null; cardView(id,{r,t:T,ok:okAll});
+}
+// Blandet repetisjon: ett spørsmål fra hvert av inntil 10 emner du har sjekket deg på, svakeste først.
+// Spørsmål fra ulike emner om hverandre gir bedre langtidshukommelse enn ett emne om gangen.
+function startMix(){
+  FLASH=null;
+  const info=studyInfo(), pr={r:0,d:1,m:2};
+  const pick=shuffle(cardsFor().filter(k=>info[k.id])).sort((a,b)=>pr[info[a.id].st]-pr[info[b.id].st]).slice(0,10);
+  const qs=pick.map(k=>{const c=k.q.map(t=>Q.find(x=>x.q===t)).filter(Boolean);return Object.assign(prep(c[Math.floor(Math.random()*c.length)]),{k:k.id})});
+  S={mode:'practice',exam:EX,mix:true,qs:shuffle(qs),i:0,done:false};
+  S.ans=Array(S.qs.length).fill(null);S.fl=Array(S.qs.length).fill(false);
+  quizView();
+}
+function finishMix(){
+  const ans=S.qs.map((q,k)=>[q,S.ans[k]]).filter(([,a])=>a!==null);
+  const r=ans.filter(([q,a])=>a===q.a).length, miss=ans.filter(([q,a])=>a!==q.a).map(([q])=>q.k);
+  if(dbRef) ans.forEach(([q,a])=>dbRef.add({mode:'study',exam:EX,card:q.k,ok:a===q.a,right:a===q.a?1:0,total:1,via:'mix',ts:Date.now(),wrong:a===q.a?[]:[q.q]}).catch(()=>{}));
+  const names=[...new Set(miss)].map(id=>cardById(id).t);
+  FLASH={ok:!names.length,title:`Blandet repetisjon: ${r} av ${ans.length} riktige.`,text:names.length?`Satt til «Repeter»: ${names.join(', ')}.`:'Alt riktig. Emnene kommer tilbake til repetisjon senere.'};
+  S=null; setMode('study'); startView();
+}
+// Egen meny for valg av prøve: følger sidens design og kan brukes med mus, berøring og tastatur
+function bindExamMenu(){
+  const btn=document.getElementById('exbtn'), menu=document.getElementById('exlist'); if(!btn||!menu) return;
+  const opts=[...menu.querySelectorAll('.exopt')];
+  const outside=e=>{if(!menu.contains(e.target)&&!btn.contains(e.target))close(false)};
+  const open=()=>{menu.hidden=false;btn.setAttribute('aria-expanded','true');(opts.find(o=>o.getAttribute('aria-selected')==='true')||opts[0]).focus();document.addEventListener('pointerdown',outside,true)};
+  const close=f=>{menu.hidden=true;btn.setAttribute('aria-expanded','false');document.removeEventListener('pointerdown',outside,true);if(f)btn.focus()};
+  const choose=k=>{close(false);if(k!==EX){FLASH=null;EX=k;try{localStorage.setItem('drone-exam',EX)}catch(x){}startView()}const b=document.getElementById('exbtn');if(b)b.focus()};
+  btn.onclick=()=>menu.hidden?open():close(true);
+  btn.onkeydown=e=>{if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();open()}};
+  opts.forEach((o,i)=>{
+    o.onclick=()=>choose(o.dataset.k);
+    o.onkeydown=e=>{const n=opts.length;
+      if(e.key==='ArrowDown'){e.preventDefault();opts[(i+1)%n].focus()}
+      else if(e.key==='ArrowUp'){e.preventDefault();opts[(i-1+n)%n].focus()}
+      else if(e.key==='Home'){e.preventDefault();opts[0].focus()}
+      else if(e.key==='End'){e.preventDefault();opts[n-1].focus()}
+      else if(e.key==='Escape'){e.preventDefault();close(true)}
+      else if(e.key==='Tab'){close(false)}};
   });
 }
 function updTimer(){const t=document.getElementById('t');if(t){t.textContent=fmt(S.left);t.classList.toggle('low',S.left<=300)}}
@@ -349,9 +680,9 @@ function quizView(){
     return `<button class="${c}" data-j="${k}" aria-label="Spørsmål ${k+1}">${k+1}</button>`;
   }).join('');
   const barLeft = done?`<button class="btn ghost" id="back">← Resultat</button>`
-    : pr?`<button class="btn ghost" id="home">← Meny</button>`
+    : pr?`<button class="btn ghost" id="home">${S.card?'← Emnekortet':S.mix?'← Emner':'← Meny'}</button>`
     : `<span class="timer" id="t">${fmt(S.left)}</span>`;
-  const barText = done?'Gjennomgang': pr?`${nr} riktige av ${n} besvart`:`${EXAMS[S.exam].label} · ${n} av ${T} besvart`;
+  const barText = done?'Gjennomgang': S.card?`Sjekk deg selv · ${n} av ${T} besvart`: S.mix?`Blandet repetisjon · ${n} av ${T} besvart`: pr?`${nr} riktige av ${n} besvart`:`${EXAMS[S.exam].label} · ${n} av ${T} besvart`;
   app.innerHTML=`
   <div class="bar">${barLeft}
     <div class="prog"><span>${barText}</span><div class="track"><div class="fill" style="width:${(done?(S.i+1)/T:n/T)*100}%"></div></div></div>
@@ -362,7 +693,7 @@ function quizView(){
     <div class="qtext">${esc(q.q)}</div>
     ${q.calc?`<div class="calcbar"><button class="btn ghost small" id="calcBtn" aria-expanded="${S.calcOpen?"true":"false"}">${S.calcOpen?"Skjul kalkulator":"Kalkulator"}</button></div>${S.calcOpen?calcHtml():""}`:""}
     <div class="opts">${opts}</div>
-    ${reveal?`<div class="expl"><b>${S.ans[S.i]===q.a?'Riktig.':S.ans[S.i]===null?'Ikke besvart.':'Feil.'}</b> ${esc(q.e)}</div>`:''}
+    ${reveal?`<div class="expl"><b>${S.ans[S.i]===q.a?'Riktig.':S.ans[S.i]===null?'Ikke besvart.':'Feil.'}</b> ${esc(q.e)}${CARDQ[q.q]&&CARDQ[q.q]!==S.card?`<div><button class="btn ghost small cardlink" id="cardlink">Les emnekortet: ${esc(cardById(CARDQ[q.q]).t)}</button></div>`:''}</div>`:''}
     <div class="nav">
       <button class="btn ghost" id="prev" ${S.i===0?'disabled':''}>Forrige</button>
       ${S.i<T-1?`<button class="btn ${pr&&reveal?'':'ghost'}" id="next">Neste</button>`:(done?'':pr?`<button class="btn" id="home2">Ferdig</button>`:`<button class="btn" id="end">Lever prøven</button>`)}
@@ -382,7 +713,10 @@ function quizView(){
   on('end',()=>{S.confirm=true;quizView()});
   on('end2',()=>{S.confirm=true;quizView();window.scrollTo(0,0)});
   on('yes',finish); on('no',()=>{S.confirm=false;quizView()});
-  on('back',resultView); on('home',()=>{savePractice();startView()}); on('home2',()=>{savePractice();startView()});
+  on('back',resultView);
+  on('home',()=>{if(S.card){const id=S.card;S=null;cardView(id)}else if(S.mix){S=null;startView()}else{savePractice();startView()}});
+  on('home2',()=>{if(S.card)finishCheck();else if(S.mix)finishMix();else{savePractice();startView()}});
+  on('cardlink',()=>{RET=S;cardView(CARDQ[q.q])});
 }
 
 // ---------- Kalkulator på skjermen (vises bare på regneoppgaver, som på trafikkstasjonen) ----------
@@ -464,11 +798,18 @@ function resultView(){
   app.querySelectorAll('.grid button').forEach(b=>b.onclick=()=>{S.i=+b.dataset.j;quizView()});
   window.scrollTo(0,0);
 }
-// Spørsmålene ligger i questions.json ved siden av denne fila.
+// Spørsmålene og emnekortene ligger i egne filer ved siden av denne fila.
+const arr=(d,k)=>Array.isArray(d)?d:(d&&Array.isArray(d[k])?d[k]:null);
 function loadQ(){
-  fetch(QURL).then(r=>{if(!r.ok)throw new Error(r.status);return r.json()})
-    .then(d=>{if(!Array.isArray(d)||!d.length)throw new Error('tom');Q=d;startView()})
-    .catch(()=>{app.innerHTML='<div class="panel start-body"><h2>Kunne ikke laste spørsmålene</h2><p>Sjekk nettforbindelsen og prøv igjen.</p><div><button class="btn" id="retry">Prøv igjen</button></div></div>';document.getElementById('retry').onclick=()=>{app.innerHTML='<p class="disc">Laster spørsmål …</p>';loadQ()}});
+  Promise.all([
+    fetch(QURL).then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}),
+    fetch(CURL).then(r=>r.ok?r.json():null).catch(()=>null)
+  ]).then(([d,c])=>{
+    const q=arr(d,'questions'); if(!q||!q.length) throw new Error('tom');
+    Q=q; CARDS=arr(c,'cards')||[];
+    CARDS.forEach(k=>k.q.forEach(t=>{if(!CARDQ[t])CARDQ[t]=k.id}));
+    startView();
+  }).catch(()=>{app.innerHTML='<div class="panel start-body"><h2>Kunne ikke laste spørsmålene</h2><p>Sjekk nettforbindelsen og prøv igjen.</p><div><button class="btn" id="retry">Prøv igjen</button></div></div>';document.getElementById('retry').onclick=()=>{app.innerHTML='<p class="disc">Laster spørsmål …</p>';loadQ()}});
 }
 loadQ();
 
