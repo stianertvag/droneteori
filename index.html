@@ -186,6 +186,12 @@ button:focus-visible,.opt:focus-within{outline:3px solid var(--sky);outline-offs
 .brand{display:flex;align-items:center;gap:10px;padding-top:20px;font:700 24px/1 var(--display);color:var(--fg);letter-spacing:-.005em}
 .brand svg{width:38px;height:38px;flex:none;border-radius:9px}
 .brand+.hero{padding-top:20px}
+.newhint{padding:12px 16px;margin-bottom:16px;border-radius:12px;background:var(--sky-soft);font-size:15px}
+.linkbtn{border:0;background:none;padding:0;font:inherit;color:var(--sky);text-decoration:underline;text-underline-offset:2px;cursor:pointer}
+.linkbtn:focus-visible{outline:3px solid var(--sky);outline-offset:2px;border-radius:2px}
+.weak{display:grid;gap:10px;margin-top:4px;padding-top:14px;border-top:1px solid var(--line)}
+.weak p{margin:0;font-size:15px}
+.weak .btn{justify-self:start}
 /* Moduser og studiemodus */
 .modes{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px;border:1px solid var(--line);border-radius:12px;background:var(--surface);margin-bottom:20px}
 .modes button{border:0;border-radius:9px;padding:12px 14px;min-height:56px;font:600 17px/1.2 var(--display);background:transparent;color:var(--fg);cursor:pointer;text-align:left}
@@ -365,6 +371,7 @@ function renderStats(){
 }
 function renderHist(){
   renderStudy();
+  renderNewHint();
   renderStats();
   const c=document.getElementById('clr');
   if(c){
@@ -477,6 +484,7 @@ function startView(){
   </div>
   <div id="inst"></div>`;
   const testBody=`
+  <div id="newhint"></div>
   <div class="facts">
     <div><b>${C.n}</b><small>spørsmål</small></div>
     <div><b>${C.secs/60}</b><small>minutter${C.timeKnown?"":" (anslag)"}</small></div>
@@ -489,7 +497,7 @@ function startView(){
   </div>
   <div class="panel start-body" style="margin-top:16px">
     <h2>Øv på tema</h2>
-    <p>Alle spørsmål i temaet, uten tidsgrense. Du ser svaret og forklaringen med en gang.</p>
+    <p>Alle spørsmålene i ett tema, uten tidsgrense. Du ser svaret og forklaringen med en gang, og resultatet teller i statistikken. Vil du lære stoffet først, bruker du <button type="button" class="linkbtn" id="toStudy2">studiemodus</button>.</p>
     <div class="topics">${cats.map((c,k)=>`<button class="btn ghost" data-c="${k}">${esc(c)} <small>${pool(c).length}</small></button>`).join('')}</div>
   </div>
   <div class="panel start-body" style="margin-top:16px">
@@ -512,6 +520,7 @@ function startView(){
   renderInstall();
   if(study){renderStudy();return}
   renderHist();
+  document.getElementById('toStudy2').onclick=()=>{setMode('study');startView()};
   document.getElementById('go').onclick=()=>{
     S={mode:'exam',exam:EX,qs:buildExam(),i:0,left:C.secs,done:false,confirm:false};
     S.ans=Array(S.qs.length).fill(null);S.fl=Array(S.qs.length).fill(false);
@@ -660,6 +669,19 @@ function bindExamMenu(){
       else if(e.key==='Tab'){close(false)}};
   });
 }
+// Vises bare til brukeren har gjort noe som er lagret (prøve, temaøving eller emnekort)
+function renderNewHint(){
+  const el=document.getElementById('newhint'); if(!el) return;
+  const isNew=noId||(HIST&&!HIST.length);
+  el.innerHTML=isNew?`<div class="newhint"><b>Ny her?</b> Ta en prøveeksamen for å se hvor du står, eller lær emne for emne i <button type="button" class="linkbtn" id="toStudy">studiemodus</button>.</div>`:'';
+  const b=document.getElementById('toStudy'); if(b) b.onclick=()=>{setMode('study');startView()};
+}
+// Gå fra et resultat rett til emnekortene for et tema
+function studyCategory(cat){
+  setMode('study'); startView();
+  const i=cfg().cats.indexOf(cat), g=document.getElementById('sg-'+i);
+  if(g) g.scrollIntoView({block:'start'});
+}
 function updTimer(){const t=document.getElementById('t');if(t){t.textContent=fmt(S.left);t.classList.toggle('low',S.left<=300)}}
 
 function quizView(){
@@ -779,6 +801,9 @@ function resultView(){
   const cs={};
   S.qs.forEach((q,k)=>{cs[q.c]=cs[q.c]||[0,0];cs[q.c][1]++;if(S.ans[k]===q.a)cs[q.c][0]++});
   const used=C.secs-Math.max(S.left,0);
+  // Svakeste tema med feil som har emnekort for denne prøven
+  const weak=C.cats.filter(c=>cs[c]&&cs[c][0]<cs[c][1]&&CARDS.some(k=>k.c===c&&k.x.split(' ').includes(S.exam)))
+    .sort((a,b)=>cs[a][0]/cs[a][1]-cs[b][0]/cs[b][1]||(cs[b][1]-cs[b][0])-(cs[a][1]-cs[a][0]))[0]||null;
   app.innerHTML=`
   <div class="result">
     <div class="eyebrow">Resultat · ${esc(C.label)}</div>
@@ -789,12 +814,14 @@ function resultView(){
   <div class="panel">
     <h3>Per tema</h3>
     <div class="cats">${C.cats.filter(c=>cs[c]).map(c=>{const [r,t]=cs[c];return `<div class="cat"><span>${esc(c)}</span><span style="font-variant-numeric:tabular-nums">${r}/${t}</span><div class="track"><div class="fill" style="width:${r/t*100}%;background:var(${r/t>=.75?'--ok':'--bad'})"></div></div></div>`}).join('')}</div>
+    ${weak?`<div class="weak"><p>Mest å hente på <b>${esc(weak.toLowerCase())}</b> (${cs[weak][0]} av ${cs[weak][1]} riktige).</p><button class="btn ghost" id="studyWeak">Studer ${esc(weak.toLowerCase())} i studiemodus</button></div>`:''}
     <div class="nav"><button class="btn ghost" id="rev">Se gjennom svarene</button><button class="btn" id="new">Til menyen</button></div>
   </div>
   <div class="grid">${S.qs.map((q,k)=>`<button class="${S.ans[k]===q.a?'r':'w'}" data-j="${k}" aria-label="Spørsmål ${k+1}">${k+1}</button>`).join('')}</div>
   <div class="legend"><span>Grønn = riktig</span><span>Rød = feil eller ubesvart</span></div>`;
   document.getElementById('rev').onclick=()=>{S.i=S.qs.findIndex((q,k)=>S.ans[k]!==q.a);if(S.i<0)S.i=0;quizView()};
   document.getElementById('new').onclick=startView;
+  const sw=document.getElementById('studyWeak'); if(sw) sw.onclick=()=>studyCategory(weak);
   app.querySelectorAll('.grid button').forEach(b=>b.onclick=()=>{S.i=+b.dataset.j;quizView()});
   window.scrollTo(0,0);
 }
