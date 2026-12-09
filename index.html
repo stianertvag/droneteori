@@ -192,6 +192,52 @@ button:focus-visible,.opt:focus-within{outline:3px solid var(--sky);outline-offs
 .weak{display:grid;gap:10px;margin-top:4px;padding-top:14px;border-top:1px solid var(--line)}
 .weak p{margin:0;font-size:15px}
 .weak .btn{justify-self:start}
+.tstack{display:grid;gap:16px}
+.start-body ul.meta,.start-body ul.crit{padding-left:0;color:inherit}
+.tstack>[hidden]{display:none}
+.meta{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px 18px;font-size:15px;color:var(--muted)}
+.meta b{font:700 20px/1 var(--display);color:var(--fg);margin-right:3px}
+h3.sub{margin:6px 0 0;font:600 17px/1.2 var(--display)}
+.fbrow{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;padding:14px 16px;border-radius:12px;background:var(--accent-soft)}
+.fbrow b{display:block;font:600 17px/1.2 var(--display)}
+.fbrow span{display:block;font-size:14px;color:var(--muted);margin-top:3px;max-width:46ch}
+.status{border-left:5px solid var(--line)}
+.rs-ready{border-left-color:var(--ok)}.rs-near{border-left-color:var(--sky)}.rs-not{border-left-color:var(--accent)}
+.rs-ready h2{color:var(--ok)}.rs-near h2{color:var(--sky)}.rs-not h2{color:var(--accent)}
+.rhead{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.rhead h2{margin:2px 0 0}
+.kicker{font-size:13px;color:var(--muted)}
+.dots{display:flex;gap:5px;flex:none}
+.dots i{width:12px;height:12px;border-radius:50%;border:2px solid var(--line)}
+.rs-ready .dots i.on{background:var(--ok);border-color:var(--ok)}.rs-near .dots i.on{background:var(--sky);border-color:var(--sky)}.rs-not .dots i.on{background:var(--accent);border-color:var(--accent)}
+.rnext{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:15px}
+.rnext>span{color:var(--muted)}
+details.more{border-top:1px solid var(--line);padding-top:10px}
+details.more>summary,.more-panel>summary{cursor:pointer;display:flex;align-items:center;gap:8px;min-height:36px;font:600 16px/1.3 var(--display);color:var(--fg);list-style:none}
+details.more>summary::-webkit-details-marker,.more-panel>summary::-webkit-details-marker{display:none}
+details.more>summary::before,.more-panel>summary::before{content:"";width:8px;height:8px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(-45deg);transition:transform .15s;flex:none;margin-right:2px}
+details.more[open]>summary::before,.more-panel[open]>summary::before{transform:rotate(45deg)}
+details.more>summary:focus-visible,.more-panel>summary:focus-visible{outline:3px solid var(--sky);outline-offset:2px;border-radius:4px}
+details.more[open]>summary{margin-bottom:8px}
+.more-panel{padding-top:14px;padding-bottom:14px}
+.more-panel>summary{font-size:18px}
+.more-panel[open]>summary{margin-bottom:10px}
+.more-panel>p{font-size:14px;color:var(--muted);margin:0 0 8px}
+.crit{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.crit li{display:grid;grid-template-columns:24px 1fr;gap:10px;align-items:start;font-size:15px;line-height:1.35}
+.crit small{display:block;color:var(--muted);font-size:13px;margin-top:2px}
+.ci{width:22px;height:22px;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center;font-size:13px;font-weight:700;line-height:1}
+.crit li.ok .ci{background:var(--ok);border-color:var(--ok);color:#fff}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.report{margin:10px 0 0;font-size:13px;color:var(--muted)}
+.report a{color:var(--sky)}
+.xfer{margin:4px 0 12px}
+.xfer summary{cursor:pointer;font:600 15px/1.3 var(--display);color:var(--fg);min-height:32px;display:flex;align-items:center}
+.xfer p{font-size:14px;color:var(--muted);margin:8px 0}
+.xfer .row{display:flex;flex-wrap:wrap;gap:8px}
+.xfer textarea{width:100%;margin:10px 0 8px;padding:10px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--fg);font:14px/1.4 var(--mono)}
+.exday h3{margin:14px 0 6px;font:600 16px/1.2 var(--display);color:var(--sky)}
+.exday .kfacts{font-size:15px}
 /* Moduser og studiemodus */
 .modes{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px;border:1px solid var(--line);border-radius:12px;background:var(--surface);margin-bottom:20px}
 .modes button{border:0;border-radius:9px;padding:12px 14px;min-height:56px;font:600 17px/1.2 var(--display);background:transparent;color:var(--fg);cursor:pointer;text-align:left}
@@ -272,7 +318,8 @@ const FOOT=`<footer class="foot">
 </footer>`;
 const MSG_NOSAVE='Nettleseren din tillater ikke lagring, så fremgangen din lagres ikke.';
 const LOGO='<defs><linearGradient id="dtgh" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f2812f"/><stop offset="1" stop-color="#d24f0a"/></linearGradient></defs><rect width="512" height="512" rx="120" fill="url(#dtgh)"/><g fill="none" stroke="#fff" stroke-linecap="round"><path d="M208.1 208.1L182.9 182.9M303.9 208.1L329.1 182.9M208.1 303.9L182.9 329.1M303.9 303.9L329.1 329.1" stroke-width="27.0"/><g stroke-width="19.8"><circle cx="139.0" cy="139.0" r="52.2"/><circle cx="373.0" cy="139.0" r="52.2"/><circle cx="139.0" cy="373.0" r="52.2"/><circle cx="373.0" cy="373.0" r="52.2"/></g></g><g fill="#fff"><circle cx="139.0" cy="139.0" r="11.7"/><circle cx="373.0" cy="139.0" r="11.7"/><circle cx="139.0" cy="373.0" r="11.7"/><circle cx="373.0" cy="373.0" r="11.7"/><circle cx="256" cy="256" r="68.4"/></g><path d="M228.1 257.8l21.6 21.6l37.8 -41.4" fill="none" stroke="#e2600f" stroke-width="19.8" stroke-linecap="round" stroke-linejoin="round"/>';
-const QURL='questions.json?v=e60e91b6', CURL='cards.json?v=5dca6515', PWA=true;
+const QVER='56235014', REPORT_TO='dronetest@ertvag.no';
+const QURL='questions.json?v=56235014', CURL='cards.json?v=5dca6515', PWA=true, EXPORT=true;
 // Prøvetyper. Antall per tema er ikke offisielt, men emnene følger pensum:
 // A2 (AMC1 UAS.OPEN.030): meteorologi, ytelse, bakkerisiko, pluss A2-regler (Luftfartstilsynet) og planlegging/beredskap.
 // STS full (vedlegg A, 8 emner): regelverk, menneskelige faktorer, prosedyrer, luftrisiko, dronekunnskap, meteorologi, ytelse, bakkerisiko.
@@ -291,12 +338,12 @@ const EXAMS={
 // Hvilke prøver et spørsmål kan komme på. Standard per tema; enkeltspørsmål kan overstyre med x.
 const DEF={[M]:"a2 sts",[Y]:"a2 sts",[B]:"a2 sts",[R]:"sts a2sts",[P]:"sts a2sts",[S_]:"sts a2sts",[O_]:"sts a2sts",[T_]:"sts a2sts",[L_]:"sts a2sts"};
 const ok=(x,ex)=>(x.x||DEF[x.c]||"").split(" ").includes(ex);
-const pool=c=>Q.filter(x=>x.c===c&&ok(x,EX));
+const pool=c=>Q.filter(x=>x.c===c&&ok(x,EX)).concat(GEN.filter(g=>g.c===c&&ok(g,EX)));
 const app=document.getElementById('app');
 let EX='a2';
 try{const v=localStorage.getItem('drone-exam');if(v&&EXAMS[v])EX=v}catch(e){}
 const cfg=()=>EXAMS[EX];
-const bank=()=>Q.filter(x=>cfg().cats.includes(x.c)&&ok(x,EX));
+const bank=()=>cfg().cats.flatMap(c=>pool(c));
 const examOf=h=>h.exam||'a2';
 
 let S=null, tick=null, HIST=null, histErr=false, dbRef=null, noId=false;
@@ -309,12 +356,7 @@ dbRef={add(d){try{const a=lsRead();a.push(d);lsWrite(a);loadHist();renderHist();
 try{localStorage.setItem(LS_KEY+'-test','1');localStorage.removeItem(LS_KEY+'-test');loadHist()}catch(e){dbRef=null;noId=true}
 
 function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
-function prep(x){const idx=shuffle([0,1,2,3]);return {c:x.c,q:x.q,e:x.e,calc:!!x.calc,o:idx.map(i=>x.o[i]),a:idx.indexOf(0)}}
-function buildExam(){
-  let out=[];
-  for(const [c,n] of Object.entries(cfg().mix)) out=out.concat(shuffle(pool(c)).slice(0,n));
-  return shuffle(out).map(prep);
-}
+function prep(x){const v=x.gen?x.make():x, idx=shuffle([0,1,2,3]);return {id:x.id,gid:x.gen?x.id:null,wl:x.gen?'Regneoppgave: '+x.t:null,c:x.c,q:v.q,e:v.e,calc:!!(x.calc||x.gen),o:idx.map(i=>v.o[i]),a:idx.indexOf(0)}}
 const esc=s=>String(s).replace(/[&<>"]/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[m]));
 const fmt=s=>String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');
 const mine=()=>(HIST||[]).filter(h=>examOf(h)===EX);
@@ -363,7 +405,7 @@ function renderStats(){
   const miss={};
   mine().filter(h=>Array.isArray(h.wrong)).forEach(h=>h.wrong.forEach(q=>miss[q]=(miss[q]||0)+1));
   const top=Object.entries(miss).sort((a,b)=>b[1]-a[1]).slice(0,6);
-  const missHtml=top.length?`<h3 style="margin-top:20px">Oftest feil</h3><ol class="miss">${top.map(([q,n])=>`<li>${esc(q)} <span>(${n}×)</span></li>`).join('')}</ol>`:'';
+  const missHtml=top.length?`<details class="more"><summary>Oftest feil</summary><ol class="miss">${top.map(([q,n])=>`<li>${esc(q)} <span>(${n}×)</span></li>`).join('')}</ol></details>`:'';
   const wi=cats.indexOf(worst), canStudy=summary&&cardsFor().some(k=>k.c===worst);
   el.innerHTML=`${summary?`<p class="summary">${summary}</p>`:''}${canStudy?`<div><button class="btn ghost small" id="studyWorst">Studer ${esc(worst.toLowerCase())} i studiemodus</button></div>`:''}<div class="sbars">${bars}</div><div class="legend"><span>Strek = 75 %, bestått-nivå</span><span>Sterk ≥ 85 % · OK 75–85 % · Svak &lt; 75 %</span></div>${trend}${missHtml}`;
   const sw=document.getElementById('studyWorst');
@@ -372,6 +414,9 @@ function renderStats(){
 function renderHist(){
   renderStudy();
   renderNewHint();
+  renderReady();
+  renderFb();
+  renderXfer();
   renderStats();
   const c=document.getElementById('clr');
   if(c){
@@ -381,7 +426,10 @@ function renderHist(){
       document.getElementById('clrNo').onclick=()=>{S.ask=false;renderHist()}}
     else{c.innerHTML='<button class="btn ghost" id="clrBtn">Slett historikk</button>';document.getElementById('clrBtn').onclick=()=>{S=S||{};S.ask=true;renderHist()}}
   }
-  const el=document.getElementById('hist'); if(!el) return;
+  const el=document.getElementById('hist');
+  const rp=document.getElementById('results'); if(rp) rp.hidden=!(dbRef&&HIST&&mine().length);
+  const sum=document.getElementById('histsum'); if(sum) sum.innerHTML='';
+  if(!el) return;
   if(!dbRef){el.innerHTML=noId?'<p>Nettleseren din tillater ikke lagring (for eksempel i privat modus). Du kan fortsatt ta prøven.</p>':'<p>Henter historikk …</p>';return}
   if(histErr){el.innerHTML='<p>Kunne ikke hente historikk. Prøv å laste siden på nytt.</p>';return}
   if(!HIST){el.innerHTML='<p>Henter historikk …</p>';return}
@@ -393,8 +441,8 @@ function renderHist(){
   const avgT=real.length?Math.round(real.reduce((a,h)=>a+h.secs,0)/real.length):null;
   const passN=real.filter(h=>h.right>=C.pass).length;
   const d=ts=>new Date(ts).toLocaleString('nb-NO',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'});
-  el.innerHTML=(real.length?`<div class="stats"><div><b>${real.length}</b>forsøk</div><div><b>${avg.toFixed(1)}</b>snitt riktige</div><div><b>${passN}/${real.length}</b>bestått</div><div><b>${fmt(avgT)}</b>snitt tid</div></div>`:'')+
-  `<div class="hist">${shown.slice(0,12).map(h=>h.summary
+  if(sum&&real.length) sum.innerHTML=`<div class="stats"><div><b>${real.length}</b>prøver</div><div><b>${avg.toFixed(1).replace('.',',')}</b>snitt riktige</div><div><b>${passN}/${real.length}</b>bestått</div><div><b>${fmt(avgT)}</b>snitt tid</div></div>`;
+  el.innerHTML=`<div class="hist">${shown.slice(0,12).map(h=>h.summary
     ?`<div class="row"><span class="muted">${esc(h.note||'Tidligere forsøk')}</span><span>${h.rightMin}–${h.rightMax}/${h.total}</span><span class="muted">${fmt(h.secsMin)}–${fmt(h.secsMax)}</span><span class="pill old">Før lagring</span></div>`
     :`<div class="row"><span class="muted">${d(h.ts)}</span><span>${h.right}/${h.total}</span><span class="muted">${fmt(h.secs)}</span><span class="pill ${h.right>=C.pass?'pass':'fail'}">${h.right>=C.pass?'Bestått':'Ikke bestått'}</span></div>`).join('')}</div>`;
 }
@@ -463,6 +511,306 @@ const dayTxt=ts=>{const d=Math.round((ts-Date.now())/864e5);return d<=0?'i dag':
 const cardText=k=>(k.t+' '+k.k.join(' ')+' '+k.w+' '+k.f).toLowerCase();
 let QS='', FLASH=null;
 
+// ---------- Regneoppgaver med nye tall hver gang ----------
+// Hver mal lager et nytt spørsmål med tilfeldige tall. Feil alternativer bygger på vanlige regnefeil.
+const nf=(v,d=0)=>Number(v).toLocaleString('nb-NO',{minimumFractionDigits:d,maximumFractionDigits:d});
+const nf1=v=>nf(v,Number.isInteger(Math.round(v*10)/10)?0:1);
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const rint=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const G=9.81;
+// Fire ulike alternativer: riktig svar først, så de første distraktorene som gir en annen tekst
+function gopts(f,right,cands,pos=true){
+  const out=[f(right)], seen=new Set(out);
+  for(const c of cands){if(out.length===4)break;if(!Number.isFinite(c)||(pos&&c<=0))continue;const s=f(c);if(!seen.has(s)){out.push(s);seen.add(s)}}
+  const step=Math.max(Math.abs(right)*0.2,1);
+  for(let k=1;out.length<4&&k<40;k++){const c=right+(k%2?1:-1)*Math.ceil(k/2)*step;if(pos&&c<=0)continue;const s=f(c);if(!seen.has(s)){out.push(s);seen.add(s)}}
+  return out;
+}
+// STS-01: minste bakkerisikobuffer for maks høyde 30/60/90/120 m, inntil og over 10 kg
+const bufRow=h=>[30,60,90,120].find(x=>h<=x);
+const bufFor=(kg,h)=>(kg<=10?[10,15,20,25]:[20,30,45,60])[[30,60,90,120].indexOf(bufRow(h))];
+const GEN=[
+ {id:'g-flytid',c:Y,x:'a2 sts',t:'flytid med reserve',make(){
+   const C=pick([4000,5000,6000,8000,10000]),I=pick([15,20,24,30,40]),r=pick([20,25,30]),T=C/1000/I*60,t=T*(1-r/100),f=v=>`Ca. ${nf(Math.round(v))} minutter`;
+   return {q:`Et batteri på ${nf(C)} mAh gir i snitt ${I} A under flyging. Du vil lande med ${r} % igjen. Omtrent hvor lenge kan du fly?`,o:gopts(f,t,[T,T*r/100,T-r,T*1.25]),
+     e:`${nf1(C/1000)} Ah / ${I} A = ${nf(C/1000/I,3)} t = ${nf1(T)} min. Med ${r} % reserve: ${nf1(T)} × ${nf(1-r/100,2)} ≈ ${nf1(t)} min.`}}},
+ {id:'g-bakkefart',c:Y,x:'a2 sts',t:'fart over bakken',make(){
+   const v=rint(8,18),w=rint(2,7),hd=Math.random()<.6,g=hd?v-w:v+w,f=x=>`${nf(x)} m/s`;
+   return {q:`En drone flyr ${v} m/s gjennom lufta ${hd?`mot ${w} m/s motvind`:`med ${w} m/s medvind`}. Hva er farten over bakken?`,o:gopts(f,g,[hd?v+w:v-w,v,hd?v-2*w:v+2*w,w]),
+     e:`${hd?'Motvind trekkes fra':'Medvind legges til'}: ${v} ${hd?'−':'+'} ${w} = ${g} m/s.`}}},
+ {id:'g-hjemtid',c:Y,x:'a2 sts',t:'tid hjem i motvind',make(){
+   const v=rint(10,16),w=rint(2,6),d=pick([300,400,500,600,800,900,1000,1200]),t=d/(v-w),f=x=>`Ca. ${nf(Math.round(x))} sekunder`;
+   return {q:`Dronen er ${nf(d)} m unna og flyr hjem med ${v} m/s gjennom lufta mot ${w} m/s motvind. Omtrent hvor lang tid tar det?`,o:gopts(f,t,[d/v,d/(v+w),t*1.5,d/w]),
+     e:`Fart over bakken = ${v} − ${w} = ${v-w} m/s. ${nf(d)} m / ${v-w} m/s ≈ ${nf1(t)} s.`}}},
+ {id:'g-energi',c:Y,x:'a2 sts',t:'energi i batteriet',make(){
+   const n=pick([3,4,6]),mah=pick([2500,3000,4000,5000,5200,6000]),V=n*3.7,Ah=mah/1000,E=V*Ah,f=x=>`${nf(x,1)} Wh`;
+   return {q:`Et ${n}S Li-Po-batteri har ${nf(mah)} mAh. Hvor mye energi inneholder det, regnet med nominell spenning?`,o:gopts(f,E,[3.7*Ah,n*4.2*Ah,n*Ah,E*2]),
+     e:`Nominell spenning: ${n} × 3,7 V = ${nf1(V)} V. Energi = ${nf1(V)} V × ${nf1(Ah)} Ah = ${nf(E,1)} Wh.`}}},
+ {id:'g-crate',c:Y,x:'a2 sts',t:'C-tall og største strøm',make(){
+   const mah=pick([1500,2200,3000,4000,5000,6000]),C=pick([15,20,25,30,40,50]),Ah=mah/1000,I=Ah*C,f=x=>`${nf1(x)} A`;
+   return {q:`Et batteri på ${nf(mah)} mAh er merket ${C}C. Hva er den største kontinuerlige strømmen det er laget for?`,o:gopts(f,I,[C,I*10,I/10,Ah+C]),
+     e:`Største strøm = kapasitet i Ah × C-tall: ${nf1(Ah)} × ${C} = ${nf1(I)} A.`}}},
+ {id:'g-serie',c:Y,x:'a2 sts',t:'spenning i serie',make(){
+   const n=pick([2,3,4,6,8,12]),f=x=>`${nf(x,1)} V`;
+   return {q:`Hva er nominell spenning for et ${n}S Li-Po-batteri?`,o:gopts(f,n*3.7,[n*4.2,3.7,n*3.0,n*7.4]),
+     e:`S betyr celler i serie, og spenningen legges sammen: ${n} × 3,7 V = ${nf(n*3.7,1)} V. Fulladet er det ${nf(n*4.2,1)} V.`}}},
+ {id:'g-1til1',c:B,x:'a2',t:'1:1-regelen',make(){
+   const h=pick([40,45,50,70,80,90,100,110,120]),f=x=>`${nf(Math.round(x))} m`;
+   return {q:`Du flyr i A2 i ${h} m høyde. Hvilken minsteavstand til uinvolverte bør du holde etter 1:1-regelen?`,o:gopts(f,h,[30,5,h/2,h*2]),
+     e:`1:1-regelen: avstanden bør være minst like stor som høyden, altså ${h} m. 30 m og 5 m er minsteavstander i A2, ikke en anbefaling når du flyr høyt.`}}},
+ {id:'g-reaksjon',c:B,x:'a2',t:'strekning før du reagerer',make(){
+   const v=pick([3,5,8,10,12,15]),t=pick([1,1.5,2,3]),d=v*t,f=x=>`${nf1(x)} m`;
+   return {q:`Dronen flyr ${v} m/s mot en person. Det tar deg ${nf1(t)} s å reagere. Hvor langt flyr den før du reagerer?`,o:gopts(f,d,[v/t,v+t,d*2]),
+     e:`Strekning = fart × tid: ${v} m/s × ${nf1(t)} s = ${nf1(d)} m. Derfor gir lavhastighetsmodus (maks 3 m/s) mye kortere strekning.`}}},
+ {id:'g-falltid',c:B,x:'a2 sts',t:'falltid',make(){
+   const h=pick([20,30,45,60,80,100,120]),t=Math.sqrt(2*h/G),f=x=>`Ca. ${nf(x,1)} s`;
+   return {q:`Dronen mister all kraft i ${h} m høyde. Omtrent hvor lang tid tar fallet, uten luftmotstand?`,o:gopts(f,t,[h/G,Math.sqrt(h/G),2*h/G]),
+     e:`t = √(2h/g) = √(2 × ${h} / 9,81) ≈ ${nf(t,1)} s.`}}},
+ {id:'g-drift',c:B,x:'a2 sts',t:'hvor langt dronen kan havne',make(){
+   const h=pick([20,30,45,60,80,100]),v=pick([5,8,10,12,15]),t=Math.sqrt(2*h/G),d=v*t,f=x=>`Ca. ${nf(Math.round(x))} m`;
+   return {q:`En drone i ${v} m/s mister motorene i ${h} m høyde. Omtrent hvor langt fremover kan den havne, uten luftmotstand?`,o:gopts(f,d,[h,v*h/G,v*Math.sqrt(h/G),v]),
+     e:`Falltid = √(2 × ${h} / 9,81) ≈ ${nf(t,1)} s. Strekning = ${v} m/s × ${nf(t,1)} s ≈ ${nf(Math.round(d))} m.`}}},
+ {id:'g-kinetisk',c:B,x:'a2 sts',t:'kinetisk energi',make(){
+   const m=pick([0.9,1.5,2,3,4]),v=pick([5,10,15,19]),E=0.5*m*v*v,f=x=>`${nf(Math.round(x))} J`;
+   return {q:`En drone på ${nf1(m)} kg flyr ${v} m/s. Hvor stor er den kinetiske energien?`,o:gopts(f,E,[m*v*v,m*v/2,m*v]),
+     e:`E = ½ · m · v² = 0,5 × ${nf1(m)} × ${v}² ≈ ${nf(Math.round(E))} J. Dobbel fart gir fire ganger så mye energi.`}}},
+ {id:'g-bakkeomrade',c:B,x:'sts',t:'lengde på kontrollert bakkeområde',make(){
+   const L=pick([100,150,200,250,300,400]),kg=pick([3,5,8,12,15,20,24]),h=pick([30,50,60,80,90,100,120]),b=bufFor(kg,h),b2=bufFor(kg>10?5:15,h),tot=L+2*(10+b),f=x=>`${nf(x)} m`;
+   return {q:`STS-01: Flygeografien er en rett strekning på ${L} m. Dronen veier ${kg} kg og flyr maks ${h} m høyt. Hvor langt blir det kontrollerte bakkeområdet?`,o:gopts(f,tot,[L+2*b,L+10+b,L+2*(10+b2),L+20]),
+     e:`Buffer for ${kg>10?'over':'inntil'} 10 kg, raden for ${bufRow(h)} m: ${b} m. Beredskapsområde: 10 m. ${L} + 2 × (10 + ${b}) = ${tot} m.`}}},
+ {id:'g-sirkel',c:B,x:'sts',t:'radius på kontrollert bakkeområde',make(){
+   const r=pick([20,30,40,50,60,80]),kg=pick([2,4,6,9,11,16,22]),h=pick([30,40,60,75,90,120]),b=bufFor(kg,h),b2=bufFor(kg>10?5:15,h),tot=r+10+b,f=x=>`${nf(x)} m`;
+   return {q:`STS-01: Flygeografien er en sirkel med radius ${r} m. Dronen veier ${kg} kg og flyr maks ${h} m høyt. Hva er radien til det kontrollerte bakkeområdet?`,o:gopts(f,tot,[r+b,r+10+b2,2*tot,r+10]),
+     e:`Buffer for ${kg>10?'over':'inntil'} 10 kg, raden for ${bufRow(h)} m: ${b} m. ${r} + 10 + ${b} = ${tot} m.`}}},
+ {id:'g-tjoret',c:B,x:'sts',t:'tjoret drone',make(){
+   const L=pick([15,20,30,40,50,60,80]),f=x=>`${nf(x)} m`;
+   return {q:`STS-01: En tjoret drone har en line på ${L} m. Hva er radien til det kontrollerte bakkeområdet rundt festepunktet?`,o:gopts(f,L+5,[L,L+10,2*(L+5),L+25]),
+     e:`For tjoret drone er radien linelengden pluss 5 m: ${L} + 5 = ${L+5} m.`}}},
+ {id:'g-knop',c:M,x:'a2 sts',t:'knop til m/s',make(){
+   const k=rint(6,40),f=x=>`Ca. ${nf(Math.round(x))} m/s`;
+   return {q:`Vinden er oppgitt til ${k} knop. Omtrent hvor mye er det i m/s?`,o:gopts(f,k*0.514,[k,k*1.852,k/3.6,k*2]),
+     e:`1 knop ≈ 0,51 m/s: ${k} × 0,51 ≈ ${nf(k*0.514,1)} m/s. En enkel huskeregel er å halvere tallet i knop.`}}},
+ {id:'g-kmt',c:M,x:'a2 sts',t:'km/t til m/s',make(){
+   const k=pick([18,27,36,45,54,63,72]),f=x=>`${nf1(x)} m/s`;
+   return {q:`Vinden er ${k} km/t. Hvor mye er det i m/s?`,o:gopts(f,k/3.6,[k*3.6,k/2,k/10]),e:`Del km/t på 3,6: ${k} / 3,6 = ${nf1(k/3.6)} m/s.`}}},
+ {id:'g-utc',c:M,x:'sts',t:'UTC til norsk tid',make(){
+   const d=rint(1,28),h=rint(0,23),mi=pick([0,20,50]),sum=Math.random()<.5,off=sum?2:1,p2=x=>String(x).padStart(2,'0'),t=x=>`${p2((x%24+24)%24)}:${p2(mi)}`;
+   const o=[t(h+off)];[t(h),t(h+(sum?1:2)),t(h-off),t(h+3),t(h-1)].forEach(c=>{if(o.length<4&&!o.includes(c))o.push(c)});
+   return {q:`En METAR har tidspunktet ${p2(d)}${p2(h)}${p2(mi)}Z, og det er ${sum?'sommertid':'vintertid'}. Hva er klokka i Norge?`,o,
+     e:`Z betyr UTC. Norsk tid er UTC+${off} om ${sum?'sommeren':'vinteren'}: ${t(h)} + ${off} t = ${t(h+off)}.`}}},
+ {id:'g-isa',c:M,x:'sts',t:'temperatur med høyden',make(){
+   const T0=rint(5,25),h=pick([500,1000,1500,2000,2500,3000]),T=T0-0.65*h/100,f=x=>`${nf(x,1)} °C`;
+   return {q:`Det er ${T0} °C ved havnivå. Hvilken temperatur gir standardatmosfæren (ISA) ${nf(h)} m høyere opp?`,o:gopts(f,T,[T0-h/100,T0-0.65*h/1000,T0+0.65*h/100],false),
+     e:`I ISA synker temperaturen ca. 0,65 °C per 100 m: ${T0} − 0,65 × ${h/100} = ${nf(T,1)} °C.`}}},
+ {id:'g-trykk',c:M,x:'sts',t:'trykk og høyde',make(){
+   const qnh=rint(995,1030),dp=rint(3,15),h=dp*8,f=x=>`Ca. ${nf(Math.round(x))} m`;
+   return {q:`QNH er ${qnh} hPa. Barometeret i dronen viser ${qnh-dp} hPa. Omtrent hvor høyt over havet er dronen, når trykket synker ca. 1 hPa per 8 m?`,o:gopts(f,h,[dp*30,dp,dp*80]),
+     e:`Forskjellen er ${qnh} − ${qnh-dp} = ${dp} hPa. ${dp} × 8 m ≈ ${h} m.`}}},
+ {id:'g-fot',c:L_,x:'sts a2sts',t:'meter og fot',make(){
+   if(Math.random()<.5){const m=pick([30,50,60,90,120,150,300]),f=x=>`Ca. ${nf(Math.round(x))} fot`;
+     return {q:`Omtrent hvor mye er ${m} m i fot?`,o:gopts(f,m*3.28,[m/3.28,m*3,m*1.8]),e:`1 m ≈ 3,28 fot: ${m} × 3,28 ≈ ${nf(Math.round(m*3.28))} fot.`}}
+   const ft=pick([200,400,500,1000,1500,2000]),f=x=>`Ca. ${nf(Math.round(x))} m`;
+   return {q:`Omtrent hvor mye er ${nf(ft)} fot i meter?`,o:gopts(f,ft*0.3048,[ft*3.28,ft/10,ft*0.5]),e:`1 fot ≈ 0,3 m: ${nf(ft)} × 0,3048 ≈ ${nf(Math.round(ft*0.3048))} m.`}}},
+ {id:'g-agl',c:L_,x:'sts a2sts',t:'høyde over bakken',make(){
+   const A=pick([1000,1500,2000,2500,3000,3500]),T=pick([100,200,300,500,700,900,1100,1300].filter(x=>x<=A-300)),d=A-T,f=x=>`Ca. ${nf(Math.round(x))} m`;
+   return {q:`Nedre grense for et kontrollert luftrom er ${nf(A)} fot AMSL. Terrenget under er ${nf(T)} fot over havet. Omtrent hvor mange meter over bakken går grensen?`,o:gopts(f,d*0.3048,[A*0.3048,d,(A+T)*0.3048,T*0.3048]),
+     e:`${nf(A)} − ${nf(T)} = ${nf(d)} fot over bakken. ${nf(d)} × 0,3048 ≈ ${nf(Math.round(d*0.3048))} m.`}}},
+ {id:'g-parallell',c:T_,x:'sts a2sts',t:'batterier i serie og parallell',make(){
+   const n=pick([3,4,6]),mah=pick([2200,3000,4000,5000,6000]),par=Math.random()<.5,s=(c,k)=>`${c}S med ${nf(k)} mAh`,right=par?s(n,2*mah):s(2*n,mah);
+   return {q:`To like ${n}S-batterier på ${nf(mah)} mAh kobles i ${par?'parallell':'serie'}. Hva får du?`,o:[right,...[s(n,2*mah),s(2*n,mah),s(2*n,2*mah),s(n,mah)].filter(x=>x!==right)].slice(0,4),
+     e:par?`Parallellkobling gir samme spenning (${n}S) og dobbel kapasitet (${nf(2*mah)} mAh).`:`Seriekobling gir dobbel spenning (${2*n}S) og samme kapasitet (${nf(mah)} mAh).`}}},
+ {id:'g-luftfart',c:T_,x:'sts a2sts',t:'fart gjennom lufta',make(){
+   const g=rint(8,20),w=rint(2,7),tl=Math.random()<.5,a=tl?g-w:g+w,f=x=>`${nf(x)} m/s`;
+   return {q:`GNSS viser ${g} m/s over bakken. Dronen har ${w} m/s ${tl?'medvind':'motvind'}. Hva er farten gjennom lufta?`,o:gopts(f,a,[tl?g+w:g-w,g,w]),
+     e:`${tl?'Med medvind er farten over bakken høyere enn farten gjennom lufta':'Med motvind er farten over bakken lavere enn farten gjennom lufta'}: ${g} ${tl?'−':'+'} ${w} = ${a} m/s.`}}}
+];
+GEN.forEach(g=>{g.gen=true;g.calc=true;g.q='Regneoppgave: '+g.t});
+// Emnekortet som forklarer hver regnetype
+const GENCARD={'g-flytid':'flytid','g-bakkefart':'fart-vind','g-hjemtid':'fart-vind','g-energi':'batteri-begreper','g-crate':'batteri-begreper','g-serie':'batteri-begreper',
+ 'g-1til1':'en-til-en','g-reaksjon':'lavhastighet','g-falltid':'fall-energi','g-drift':'fall-energi','g-kinetisk':'fall-energi','g-bakkeomrade':'regn-bakkeomrade','g-sirkel':'regn-bakkeomrade',
+ 'g-tjoret':'buffer-sts02','g-knop':'vaerinfo','g-kmt':'vaerinfo','g-utc':'taf-utc','g-isa':'stabilitet','g-trykk':'stabilitet','g-fot':'hoyde-enheter','g-agl':'hoyde-enheter',
+ 'g-parallell':'batteri-konfig','g-luftfart':'sensorer-fart'};
+const cardOf=q=>q.gid?GENCARD[q.gid]:CARDQ[q.q];
+
+// ---------- Lagring med umiddelbar visning ----------
+// Legger resultatet inn lokalt med en gang, også når lagringen svarer litt senere.
+function saveDoc(doc){
+  if(!dbRef) return Promise.reject(new Error('ingen lagring'));
+  const p=dbRef.add(doc);
+  if(HIST&&!HIST.some(h=>h.ts===doc.ts&&h.mode===doc.mode&&(h.card||'')===(doc.card||''))) HIST=[doc].concat(HIST);
+  return p;
+}
+const okIds=(qs,ans)=>qs.filter((q,k)=>ans[k]===q.a).map(q=>q.id);
+const badIds=(qs,ans,unanswered)=>qs.filter((q,k)=>ans[k]!==q.a&&(unanswered||ans[k]!==null)).map(q=>q.id);
+
+// ---------- Historikk per spørsmål ----------
+// For hvert spørsmål: hvor mange ganger sett, sist sett, og om det ligger i feilbanken.
+// Et spørsmål havner i feilbanken ved feil svar og forsvinner etter to riktige på rad.
+let QH=null, QH_SRC=null;
+const QTXT={};
+function qHist(){
+  if(QH&&QH_SRC===HIST) return QH;
+  const m={}, firsts=[], get=id=>m[id]||(m[id]={n:0,ok:0,last:0,bank:false,streak:0});
+  (HIST||[]).filter(h=>!h.summary).slice().sort((a,b)=>a.ts-b.ts).forEach(h=>{
+    const full=Array.isArray(h.okq)||Array.isArray(h.badq);
+    const evs=full?[...(h.okq||[]).map(id=>[id,true]),...(h.badq||[]).map(id=>[id,false])]
+                  :(h.wrong||[]).map(t=>[QTXT[t],false]).filter(e=>e[0]);
+    evs.forEach(([id,okv])=>{
+      const s=get(id);
+      if(full&&s.n===0) firsts.push({id,ok:okv});
+      s.n++; s.last=h.ts; if(okv) s.ok++;
+      if(!okv){s.bank=true;s.streak=0}
+      else if(s.bank&&++s.streak>=2){s.bank=false;s.streak=0}
+    });
+  });
+  QH={m,firsts}; QH_SRC=HIST; return QH;
+}
+const allItems=()=>cfg().cats.flatMap(c=>pool(c));
+
+// ---------- Rullering i prøveeksamen ----------
+// Tilfeldig trekning per tema, men spørsmål du har sett mange ganger eller nettopp hadde, trekkes sjeldnere.
+// Over flere prøver ser du dermed hele banken, mens hver prøve fortsatt er tilfeldig som på trafikkstasjonen.
+function lastExamIds(){const h=mine().filter(d=>d.mode==='exam'&&(d.okq||d.badq)).sort((a,b)=>b.ts-a.ts)[0];return new Set(h?[...(h.okq||[]),...(h.badq||[])]:[])}
+function weightedPick(items,n,weight){return items.map(x=>[x,Math.pow(Math.random(),1/Math.max(weight(x),1e-6))]).sort((a,b)=>b[1]-a[1]).slice(0,n).map(e=>e[0])}
+function buildExam(){
+  const H=qHist().m, last=lastExamIds();
+  let out=[];
+  for(const [c,n] of Object.entries(cfg().mix)) out=out.concat(weightedPick(pool(c),n,x=>{const s=H[x.id];return (last.has(x.id)?0.3:1)/(1+(s?s.n:0))}));
+  return shuffle(out).map(prep);
+}
+
+// ---------- Feilbanken ----------
+function fbItems(){
+  const H=qHist().m, el=new Map(allItems().map(x=>[x.id,x]));
+  return Object.entries(H).filter(([id,s])=>s.bank&&el.has(id)).sort((a,b)=>b[1].last-a[1].last).map(([id])=>el.get(id));
+}
+const FBN=20;
+function startFb(){
+  const items=fbItems(); if(!items.length) return;
+  S={mode:'practice',exam:EX,fb:true,qs:shuffle(items).slice(0,FBN).map(prep),i:0,done:false};
+  S.ans=Array(S.qs.length).fill(null);S.fl=Array(S.qs.length).fill(false);
+  quizView();
+}
+function renderFb(){
+  const el=document.getElementById('fb'); if(!el) return;
+  if(!dbRef||!HIST||!HIST.length){el.innerHTML='';return}
+  const n=fbItems().length;
+  el.innerHTML=n
+    ?`<div class="fbrow"><div><b>Feilbanken · ${n} spørsmål</b><span>Spørsmål du har svart feil på. Hvert spørsmål forsvinner når du har svart riktig to ganger på rad.</span></div><button class="btn" id="fbgo">Øv på feilbanken</button></div>`
+    :`<p class="note fbempty">Feilbanken er tom. Spørsmål du svarer feil på, havner der til du har svart riktig på dem to ganger på rad.</p>`;
+  const b=document.getElementById('fbgo'); if(b) b.onclick=startFb;
+}
+
+// ---------- Klar for eksamen? ----------
+// Fem kriterier som til sammen sier noe om du kan stoffet, ikke bare husker svarene.
+function renderReady(){
+  const el=document.getElementById('ready'); if(!el) return;
+  const C=cfg(), ex=mine().filter(h=>h.mode==='exam'&&!h.summary).sort((a,b)=>b.ts-a.ts);
+  if(!dbRef||!HIST||!ex.length){el.innerHTML='';return}
+  const last=ex.slice(0,3), H=qHist(), items=allItems(), ids=new Set(items.map(x=>x.id));
+  const seen=items.filter(x=>H.m[x.id]&&H.m[x.id].n>0).length, cov=seen/items.length;
+  const avg=last.reduce((a,h)=>a+h.right/h.total,0)/last.length, passN=last.filter(h=>h.right>=C.pass).length;
+  const fs=H.firsts.filter(f=>ids.has(f.id)).slice(-40), fsAcc=fs.length?fs.filter(f=>f.ok).length/fs.length:0;
+  const cs={};
+  last.forEach(h=>Object.entries(h.cats||{}).forEach(([c0,v])=>{const c=OLDCAT[c0]?OLDCAT[c0]():c0;cs[c]=cs[c]||{r:0,t:0};cs[c].r+=v.r;cs[c].t+=v.t}));
+  const tw=Object.entries(cs).filter(([c,v])=>v.t>=3&&C.cats.includes(c)).sort((a,b)=>a[1].r/a[1].t-b[1].r/b[1].t)[0];
+  const twp=tw?tw[1].r/tw[1].t:1, fbN=fbItems().length, enough=last.length>=3;
+  const crit=[
+    {ok:enough&&avg>=.85,t:'Snitt på minst 85 % på de tre siste prøveeksamenene',v:enough?`${Math.round(avg*100)} %`:`${last.length} av 3 prøver tatt`},
+    {ok:enough&&passN===3,t:'Bestått alle de tre siste',v:`${passN} av ${last.length} bestått`},
+    {ok:fs.length>=20&&fsAcc>=.8,t:'Minst 80 % riktig på spørsmål du ser for første gang',v:fs.length<20?`trenger flere nye spørsmål (${fs.length} av 20)`:`${Math.round(fsAcc*100)} %`},
+    {ok:cov>=.75,t:'Sett minst 75 % av spørsmålene',v:`${seen} av ${items.length}`},
+    {ok:twp>=.7,t:'Ingen tema under 70 % på de siste prøvene',v:tw?`svakest: ${tw[0].toLowerCase()}, ${Math.round(twp*100)} %`:'ingen data ennå'}
+  ];
+  const n=crit.filter(c=>c.ok).length;
+  const st=n===crit.length?['ready','Klar for eksamen']:enough&&avg>=C.pass/C.n&&passN===3?['near','Nesten klar']:['not','Ikke klar ennå'];
+  let next=null;
+  if(!enough) next={t:`Ta ${3-last.length===1?'én prøveeksamen':(3-last.length)+' prøveeksamener'} til`,a:'go'};
+  else if(twp<.7&&cardsFor().some(k=>k.c===tw[0])) next={t:`Studer ${tw[0].toLowerCase()}`,a:'study',c:tw[0]};
+  else if(fbN) next={t:`Øv på feilbanken (${fbN})`,a:'fb'};
+  else if(cov<.75) next={t:'Øv på tema for å se flere spørsmål',a:'topics'};
+  else if(n<crit.length) next={t:'Ta en ny prøveeksamen',a:'go'};
+  el.innerHTML=`<section class="panel start-body status rs-${st[0]}" aria-labelledby="h-status">
+    <div class="rhead"><div><span class="kicker">Status</span><h2 id="h-status">${st[1]}</h2></div>
+      <span class="dots" role="img" aria-label="${n} av ${crit.length} kriterier oppfylt">${crit.map(c=>`<i class="${c.ok?'on':''}"></i>`).join('')}</span></div>
+    ${next?`<div class="rnext"><span>Neste steg:</span> ${next.a==='go'?`<b>${esc(next.t)}</b>`:`<button class="btn ghost small" id="rnext">${esc(next.t)}</button>`}</div>`:''}
+    <details class="more"><summary>Se kriteriene · ${n} av ${crit.length} oppfylt</summary>
+      <ul class="crit">${crit.map(c=>`<li class="${c.ok?'ok':''}"><span class="ci" aria-hidden="true">${c.ok?'✓':''}</span><span>${esc(c.t)}<small>${esc(c.v)}</small></span><span class="sr">${c.ok?'Oppfylt':'Ikke oppfylt'}</span></li>`).join('')}</ul>
+      <p class="note">Et anslag ut fra resultatene dine her, ikke en garanti. Den ekte prøven har andre formuleringer.</p>
+    </details>
+  </section>`;
+  const b=document.getElementById('rnext');
+  if(b) b.onclick=()=>{if(next.a==='go')document.getElementById('go').click();else if(next.a==='study')studyCategory(next.c);else if(next.a==='fb')startFb();else{const t=document.querySelector('.topics');if(t)t.scrollIntoView({block:'center'})}};
+}
+
+// ---------- Meld feil ----------
+function mailHref(subject,lines){return `mailto:${REPORT_TO}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(lines.join('\n'))}`}
+function reportQ(q,ans){
+  const L='ABCD';
+  return mailHref('Feil i spørsmål – Dronetest',[`Spørsmål: ${q.q}`,'',...q.o.map((o,k)=>`${L[k]}. ${o}${k===q.a?'  (fasit)':''}`),'',
+    `Mitt svar: ${ans===null||ans===undefined?'ikke besvart':L[ans]}`,`Forklaring: ${q.e}`,'',`Prøve: ${EXAMS[(S&&S.exam)||EX].name} · id: ${q.gid||q.id} · versjon: ${QVER}`,'','Hva er feil?','']);
+}
+const reportHtml=(href,what)=>`<p class="report"><a href="${href}">Meld feil i ${what}</a> <span>(${REPORT_TO})</span></p>`;
+
+// ---------- Flytt fremgangen (bare nettversjonen, der resultatene ligger i nettleseren) ----------
+let TFLASH=null;
+function exportText(){return JSON.stringify({app:'dronetest',v:1,exported:Date.now(),data:lsRead()})}
+function importText(txt){
+  let d; try{d=JSON.parse(txt)}catch(e){return [false,'Kunne ikke lese innholdet. Er det en eksport fra Dronetest?']}
+  const a=Array.isArray(d)?d:(d&&d.app==='dronetest'&&Array.isArray(d.data)?d.data:null);
+  if(!a) return [false,'Fant ingen resultater fra Dronetest i innholdet.'];
+  const valid=a.filter(h=>h&&typeof h==='object'&&typeof h.ts==='number'&&(typeof h.mode==='string'||h.summary));
+  const cur=lsRead(), key=h=>[h.mode||'s',h.exam||'',h.ts,h.card||''].join('|'), have=new Set(cur.map(key));
+  const add=valid.filter(h=>!have.has(key(h)));
+  try{lsWrite(cur.concat(add))}catch(e){return [false,'Kunne ikke lagre. Nettleseren tillater ikke lagring.']}
+  loadHist();
+  return [true,`La til ${add.length} ${add.length===1?'resultat':'resultater'}${valid.length-add.length?`. ${valid.length-add.length} fantes fra før`:''}.`];
+}
+function renderXfer(){
+  const el=document.getElementById('xfer'); if(!el) return;
+  if(!EXPORT||!dbRef){el.innerHTML='';return}
+  el.innerHTML=`<div class="xfer"><h3 class="sub">Flytt til en annen enhet</h3>
+    <p>Last ned en fil eller kopier teksten, og importer den i nettleseren eller appen på den andre enheten. Det du importerer, legges til det som finnes fra før.</p>
+    <div class="row"><button class="btn ghost small" id="xdl">Last ned fil</button><button class="btn ghost small" id="xcp">Kopier som tekst</button><button class="btn ghost small" id="xim">Importer fil</button><button class="btn ghost small" id="xpa">Lim inn tekst</button></div>
+    <input type="file" id="xfile" accept=".json,application/json,text/plain" hidden>
+    <div id="xpaste" hidden><textarea id="xta" rows="4" placeholder="Lim inn teksten fra den andre enheten" aria-label="Tekst som skal importeres"></textarea><div><button class="btn small" id="xgo">Importer teksten</button></div></div>
+    <p class="note" id="xmsg" role="status"></p></div>`;
+  const $=id=>document.getElementById(id), msg=t=>{$('xmsg').textContent=t};
+  const done=r=>{if(r[0]){TFLASH={ok:true,title:'Import fullført.',text:r[1]};startView()}else msg(r[1])};
+  $('xdl').onclick=()=>{try{const d=new Date(),p=x=>String(x).padStart(2,'0');const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([exportText()],{type:'application/json'}));a.download=`dronetest-fremgang-${d.getFullYear()}-${p(d.getMonth()+1)}-${p(d.getDate())}.json`;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500);msg('Filen er lastet ned.')}catch(e){msg('Kunne ikke laste ned. Bruk «Kopier som tekst» i stedet.')}};
+  $('xcp').onclick=()=>{const t=exportText();const fb=()=>{$('xpaste').hidden=false;$('xta').value=t;$('xta').select();msg('Kopier teksten i feltet manuelt.')};
+    if(navigator.clipboard&&navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(()=>msg('Kopiert. Lim inn teksten på den andre enheten.'),fb); else fb()};
+  $('xim').onclick=()=>$('xfile').click();
+  $('xfile').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>done(importText(String(r.result)));r.onerror=()=>msg('Kunne ikke lese filen.');r.readAsText(f)};
+  $('xpa').onclick=()=>{$('xpaste').hidden=false;$('xta').value='';$('xta').focus()};
+  $('xgo').onclick=()=>done(importText($('xta').value));
+}
+
+// ---------- Slik foregår eksamen ----------
+function examDayHtml(){
+  const C=cfg(), a2=EX==='a2';
+  return `<details class="panel exday more-panel"><summary>Slik foregår eksamen</summary>
+    <ul class="kfacts">
+      <li>Bestill time på forhånd hos Statens vegvesen. Prøven tas på en trafikkstasjon.</li>
+      <li>Ta med gyldig legitimasjon og fødselsnummer eller D-nummer. Du betaler ved oppmøte.</li>
+      <li>Prøven tilbys på bokmål og engelsk.</li>
+      ${a2?`<li>Før A2-eksamen må du ha tatt A1/A3-kurs og -eksamen på flydrone.no og gjennomført praktisk egentrening.</li>
+      <li>30 spørsmål og 60 minutter. Du må ha minst 23 riktige. Ved regneoppgaver vises en kalkulator på skjermen.</li>`
+      :`<li>${C.n} spørsmål. Du må ha minst ${C.pass} riktige. Tidsgrensen er ikke publisert.</li>
+      <li>${EX==='a2sts'?'Prøven er for deg som har A2-kompetansebevis.':'Prøven forutsetter kunnskapen fra A1/A3.'} Etter bestått teoriprøve trenger du praktisk opplæring og vurdering for scenarioet du skal fly.</li>`}
+    </ul>
+    <h3>Tips på prøvedagen</h3>
+    <ul class="kfacts">
+      <li>Les hele spørsmålet og alle alternativene før du svarer.</li>
+      <li>Marker spørsmål du er usikker på, og gå tilbake til dem før du leverer.</li>
+      <li>Sjekk enhetene i regneoppgaver: meter og fot, knop og m/s, UTC og norsk tid.</li>
+      ${a2?'<li>Du har i snitt 2 minutter per spørsmål.</li>':''}
+    </ul>
+    <p class="note">Kilder: <a href="https://www.vegvesen.no/forerkort/ta-forerkort/teoriprove/">Statens vegvesen</a> og <a href="https://www.luftfartstilsynet.no/">Luftfartstilsynet</a>, som også har priser.</p>
+  </details>`;
+}
+
+
 function startView(){
   clearInterval(tick); RET=null;
   const C=cfg(), cats=C.cats, nBank=bank().length, study=MODE==='study';
@@ -483,38 +831,48 @@ function startView(){
     <button role="tab" id="m-test" data-m="test" aria-selected="${!study}">Testmodus<small>Prøveeksamen og temaøving</small></button>
   </div>
   <div id="inst"></div>`;
+  // Testmodus: hovedhandlingen først, deretter status, øving og resultater. Sjeldne valg ligger sammenlagt nederst.
   const testBody=`
+  ${TFLASH?`<div class="flash ${TFLASH.ok?'ok':''}" role="status"><b>${esc(TFLASH.title)}</b> ${esc(TFLASH.text)}</div>`:''}
   <div id="newhint"></div>
-  <div class="facts">
-    <div><b>${C.n}</b><small>spørsmål</small></div>
-    <div><b>${C.secs/60}</b><small>minutter${C.timeKnown?"":" (anslag)"}</small></div>
-    <div><b>${C.pass}</b><small>riktige for bestått</small></div>
-  </div>
-  <div class="panel start-body">
-    <h2>Prøveeksamen</h2>
-    <p>${C.n} spørsmål trekkes fra ${nBank} oppgaver, fordelt på alle tema. Svaralternativene blandes. Fasit og forklaring kommer etter levering.</p>
+  <div class="tstack">
+  <section class="panel start-body" aria-labelledby="h-exam">
+    <h2 id="h-exam">Prøveeksamen</h2>
+    <ul class="meta" aria-label="Om prøven">
+      <li><b>${C.n}</b> spørsmål</li>
+      <li><b>${C.secs/60}</b> minutter${C.timeKnown?"":" (anslag)"}</li>
+      <li><b>${C.pass}</b> riktige for bestått</li>
+    </ul>
+    <p>Spørsmålene trekkes fra ${nBank} oppgaver, fordelt på alle tema. Spørsmål du har sett mange ganger, kommer sjeldnere, og regneoppgavene får nye tall hver gang.</p>
     <div><button class="btn" id="go">Start prøveeksamen</button></div>
-  </div>
-  <div class="panel start-body" style="margin-top:16px">
-    <h2>Øv på tema</h2>
-    <p>Alle spørsmålene i ett tema, uten tidsgrense. Du ser svaret og forklaringen med en gang, og resultatet teller i statistikken. Vil du lære stoffet først, bruker du <button type="button" class="linkbtn" id="toStudy2">studiemodus</button>.</p>
+  </section>
+  <div id="ready"></div>
+  <section class="panel start-body" aria-labelledby="h-practice">
+    <h2 id="h-practice">Øv</h2>
+    <div id="fb"></div>
+    <h3 class="sub">Temaøving</h3>
+    <p>Alle spørsmålene i ett tema, uten tidsgrense, med svar og forklaring med en gang. Vil du lære stoffet først, bruker du <button type="button" class="linkbtn" id="toStudy2">studiemodus</button>.</p>
     <div class="topics">${cats.map((c,k)=>`<button class="btn ghost" data-c="${k}">${esc(c)} <small>${pool(c).length}</small></button>`).join('')}</div>
-  </div>
-  <div class="panel start-body" style="margin-top:16px">
-    <h2>Statistikk</h2>
-    <p>Resultatene lagres bare i denne nettleseren på denne enheten. Ingen andre kan se dem. A2 og STS har hver sin statistikk.</p>
+  </section>
+  <section class="panel start-body" id="results" aria-labelledby="h-results" hidden>
+    <h2 id="h-results">Resultater</h2>
+    <div id="histsum"></div>
     <div id="stats"></div>
-  </div>
-  <div class="panel start-body" style="margin-top:16px">
-    <h2>Dine forsøk</h2>
-    <div id="hist"></div>
+    <details class="more"><summary>Alle forsøk</summary><div id="hist"></div></details>
+  </section>
+  ${examDayHtml()}
+  <details class="panel more-panel"><summary>Lagring og data</summary>
+    <p>Resultatene lagres bare i denne nettleseren på denne enheten. Ingen andre kan se dem. A2 og STS har hver sin statistikk.</p>
+    <div id="xfer"></div>
     <div id="clr"></div>
+  </details>
   </div>
   <p class="disc">Uoffisiell øveprøve. Spørsmålene er laget etter EASAs pensum og Luftfartstilsynets regler, og er ikke hentet fra Statens vegvesens oppgavebank. Temafordelingen er ikke offisiell, og tidsgrensen for STS-prøvene er et anslag fordi den ikke er publisert. Sjekk alltid gjeldende regler hos Luftfartstilsynet.</p>`;
   const studyBody=`
   <div class="panel start-body" id="study"></div>
   <p class="disc">Emnekortene er laget etter EASAs pensum og regelverket for droner, og er ikke hentet fra Statens vegvesen. Sjekk alltid gjeldende regler hos Luftfartstilsynet.</p>`;
   app.innerHTML=head+(study?studyBody:testBody)+FOOT;
+  if(!study) TFLASH=null;
   bindExamMenu();
   app.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{if(b.dataset.m!==MODE){FLASH=null;setMode(b.dataset.m);startView()}});
   renderInstall();
@@ -598,13 +956,14 @@ function cardView(id,res){
     <div class="chead"><span class="eyebrow">${esc(k.c)}</span>${stHtml(st)}</div>
     ${st==='m'&&info&&info.due?`<p class="note">Neste repetisjon ${dayTxt(info.due)}.</p>`:''}
     <h2 id="ctitle">${esc(k.t)}</h2>
-    ${res?`<div class="cres ${res.ok?'ok':'rep'}" role="status"><b>${res.r} av ${res.t} riktige.</b> ${res.ok?`Emnet er mestret. Neste repetisjon ${dayTxt(info.due)}.`:'Les gjennom kortet en gang til. Emnet kommer tilbake som «Repeter».'}</div>`:''}
+    ${res?`<div class="cres ${res.ok?'ok':'rep'}" role="status"><b>${res.r} av ${res.t} riktige.</b> ${res.ok?`Emnet er mestret.${info&&info.due?` Neste repetisjon ${dayTxt(info.due)}.`:''}`:'Les gjennom kortet en gang til. Emnet kommer tilbake som «Repeter».'}</div>`:''}
     <h3>Kjernen</h3>
     <ul class="kfacts">${k.k.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>
     <h3>Hvorfor</h3>
     <p>${esc(k.w)}</p>
     <div class="trap"><b>Typisk felle</b><p>${esc(k.f)}</p></div>
     <p class="src">Kilde: ${esc(k.s)}</p>
+    ${reportHtml(mailHref('Feil i emnekort – Dronetest',[`Emnekort: ${k.t} (${k.id})`,`Versjon: ${QVER}`,'','Hva er feil?','']),'emnekortet')}
     ${!res&&!RET?'<p class="hint">Før du sjekker deg selv: prøv å forklare kjernen med egne ord, uten å se på kortet.</p>':''}
     <div class="nav">${actions}</div>
   </article>${FOOT}`;
@@ -619,14 +978,16 @@ function cardView(id,res){
 // Hver sjekk trekker inntil 4 av spørsmålene som hører til kortet, så du ikke bare husker svarene
 const CHECKN=4;
 function startCheck(id){
-  const k=cardById(id); const qs=shuffle(k.q.map(t=>Q.find(x=>x.q===t)).filter(Boolean)).slice(0,CHECKN);
+  const k=cardById(id), gens=GEN.filter(g=>GENCARD[g.id]===id), fixed=shuffle(k.q.map(t=>Q.find(x=>x.q===t)).filter(Boolean));
+  const qs=gens.length?fixed.slice(0,CHECKN-1).concat([pick(gens)]):fixed.slice(0,CHECKN);
   S={mode:'practice',exam:EX,card:id,cat:k.c,qs:qs.map(prep),i:0,done:false};
   S.ans=Array(S.qs.length).fill(null);S.fl=Array(S.qs.length).fill(false);
   quizView();
 }
+function saveStudy(doc){saveDoc(doc).catch(()=>{})}
 function finishCheck(){
   const id=S.card, T=S.qs.length, r=S.qs.filter((q,k)=>S.ans[k]===q.a).length, okAll=r===T;
-  if(dbRef) dbRef.add({mode:'study',exam:EX,card:id,ok:okAll,right:r,total:T,ts:Date.now(),wrong:S.qs.filter((q,k)=>S.ans[k]!==null&&S.ans[k]!==q.a).map(q=>q.q)}).catch(()=>{});
+  saveStudy({mode:'study',exam:EX,card:id,ok:okAll,right:r,total:T,ts:Date.now(),okq:okIds(S.qs,S.ans),badq:badIds(S.qs,S.ans,false),wrong:S.qs.filter((q,k)=>S.ans[k]!==null&&S.ans[k]!==q.a).map(q=>q.wl||q.q)});
   S=null; cardView(id,{r,t:T,ok:okAll});
 }
 // Blandet repetisjon: ett spørsmål fra hvert av inntil 10 emner du har sjekket deg på, svakeste først.
@@ -635,7 +996,7 @@ function startMix(){
   FLASH=null;
   const info=studyInfo(), pr={r:0,d:1,m:2};
   const pick=shuffle(cardsFor().filter(k=>info[k.id])).sort((a,b)=>pr[info[a.id].st]-pr[info[b.id].st]).slice(0,10);
-  const qs=pick.map(k=>{const c=k.q.map(t=>Q.find(x=>x.q===t)).filter(Boolean);return Object.assign(prep(c[Math.floor(Math.random()*c.length)]),{k:k.id})});
+  const qs=pick.map(k=>{const c=k.q.map(t=>Q.find(x=>x.q===t)).filter(Boolean).concat(GEN.filter(g=>GENCARD[g.id]===k.id));return Object.assign(prep(c[Math.floor(Math.random()*c.length)]),{k:k.id})});
   S={mode:'practice',exam:EX,mix:true,qs:shuffle(qs),i:0,done:false};
   S.ans=Array(S.qs.length).fill(null);S.fl=Array(S.qs.length).fill(false);
   quizView();
@@ -643,7 +1004,7 @@ function startMix(){
 function finishMix(){
   const ans=S.qs.map((q,k)=>[q,S.ans[k]]).filter(([,a])=>a!==null);
   const r=ans.filter(([q,a])=>a===q.a).length, miss=ans.filter(([q,a])=>a!==q.a).map(([q])=>q.k);
-  if(dbRef) ans.forEach(([q,a])=>dbRef.add({mode:'study',exam:EX,card:q.k,ok:a===q.a,right:a===q.a?1:0,total:1,via:'mix',ts:Date.now(),wrong:a===q.a?[]:[q.q]}).catch(()=>{}));
+  const now=Date.now(); ans.forEach(([q,a],j)=>saveStudy({mode:'study',exam:EX,card:q.k,ok:a===q.a,right:a===q.a?1:0,total:1,via:'mix',ts:now+j,okq:a===q.a?[q.id]:[],badq:a===q.a?[]:[q.id],wrong:a===q.a?[]:[q.wl||q.q]}));
   const names=[...new Set(miss)].map(id=>cardById(id).t);
   FLASH={ok:!names.length,title:`Blandet repetisjon: ${r} av ${ans.length} riktige.`,text:names.length?`Satt til «Repeter»: ${names.join(', ')}.`:'Alt riktig. Emnene kommer tilbake til repetisjon senere.'};
   S=null; setMode('study'); startView();
@@ -704,7 +1065,7 @@ function quizView(){
   const barLeft = done?`<button class="btn ghost" id="back">← Resultat</button>`
     : pr?`<button class="btn ghost" id="home">${S.card?'← Emnekortet':S.mix?'← Emner':'← Meny'}</button>`
     : `<span class="timer" id="t">${fmt(S.left)}</span>`;
-  const barText = done?'Gjennomgang': S.card?`Sjekk deg selv · ${n} av ${T} besvart`: S.mix?`Blandet repetisjon · ${n} av ${T} besvart`: pr?`${nr} riktige av ${n} besvart`:`${EXAMS[S.exam].label} · ${n} av ${T} besvart`;
+  const barText = done?'Gjennomgang': S.card?`Sjekk deg selv · ${n} av ${T} besvart`: S.mix?`Blandet repetisjon · ${n} av ${T} besvart`: S.fb?`Feilbanken · ${nr} riktige av ${n} besvart`: pr?`${nr} riktige av ${n} besvart`:`${EXAMS[S.exam].label} · ${n} av ${T} besvart`;
   app.innerHTML=`
   <div class="bar">${barLeft}
     <div class="prog"><span>${barText}</span><div class="track"><div class="fill" style="width:${(done?(S.i+1)/T:n/T)*100}%"></div></div></div>
@@ -715,7 +1076,7 @@ function quizView(){
     <div class="qtext">${esc(q.q)}</div>
     ${q.calc?`<div class="calcbar"><button class="btn ghost small" id="calcBtn" aria-expanded="${S.calcOpen?"true":"false"}">${S.calcOpen?"Skjul kalkulator":"Kalkulator"}</button></div>${S.calcOpen?calcHtml():""}`:""}
     <div class="opts">${opts}</div>
-    ${reveal?`<div class="expl"><b>${S.ans[S.i]===q.a?'Riktig.':S.ans[S.i]===null?'Ikke besvart.':'Feil.'}</b> ${esc(q.e)}${CARDQ[q.q]&&CARDQ[q.q]!==S.card?`<div><button class="btn ghost small cardlink" id="cardlink">Les emnekortet: ${esc(cardById(CARDQ[q.q]).t)}</button></div>`:''}</div>`:''}
+    ${reveal?`<div class="expl"><b>${S.ans[S.i]===q.a?'Riktig.':S.ans[S.i]===null?'Ikke besvart.':'Feil.'}</b> ${esc(q.e)}${cardOf(q)&&cardById(cardOf(q))&&cardOf(q)!==S.card?`<div><button class="btn ghost small cardlink" id="cardlink">Les emnekortet: ${esc(cardById(cardOf(q)).t)}</button></div>`:''}${reportHtml(reportQ(q,S.ans[S.i]),'spørsmålet')}</div>`:''}
     <div class="nav">
       <button class="btn ghost" id="prev" ${S.i===0?'disabled':''}>Forrige</button>
       ${S.i<T-1?`<button class="btn ${pr&&reveal?'':'ghost'}" id="next">Neste</button>`:(done?'':pr?`<button class="btn" id="home2">Ferdig</button>`:`<button class="btn" id="end">Lever prøven</button>`)}
@@ -736,9 +1097,9 @@ function quizView(){
   on('end2',()=>{S.confirm=true;quizView();window.scrollTo(0,0)});
   on('yes',finish); on('no',()=>{S.confirm=false;quizView()});
   on('back',resultView);
-  on('home',()=>{if(S.card){const id=S.card;S=null;cardView(id)}else if(S.mix){S=null;startView()}else{savePractice();startView()}});
-  on('home2',()=>{if(S.card)finishCheck();else if(S.mix)finishMix();else{savePractice();startView()}});
-  on('cardlink',()=>{RET=S;cardView(CARDQ[q.q])});
+  on('home',()=>{if(!S)return;if(S.card){const id=S.card;S=null;cardView(id)}else if(S.mix){S=null;startView()}else endPractice()});
+  on('home2',()=>{if(!S)return;if(S.card)finishCheck();else if(S.mix)finishMix();else endPractice()});
+  on('cardlink',()=>{RET=S;cardView(cardOf(q))});
 }
 
 // ---------- Kalkulator på skjermen (vises bare på regneoppgaver, som på trafikkstasjonen) ----------
@@ -777,12 +1138,22 @@ function calcEval(src){
 }
 
 function savePractice(){
-  if(!S||S.mode!=='practice'||S.savedP||!dbRef) return;
+  if(!S||S.mode!=='practice'||S.savedP||!dbRef) return null;
   const ans=S.qs.map((q,k)=>[q,S.ans[k]]).filter(([,a])=>a!==null);
-  if(!ans.length) return;
+  if(!ans.length) return null;
   S.savedP=true;
+  const cats={}; ans.forEach(([q,a])=>{cats[q.c]=cats[q.c]||{r:0,t:0};cats[q.c].t++;if(a===q.a)cats[q.c].r++});
   const r=ans.filter(([q,a])=>a===q.a).length;
-  dbRef.add({mode:'practice',exam:S.exam,ts:Date.now(),cats:{[S.cat]:{r,t:ans.length}},wrong:ans.filter(([q,a])=>a!==q.a).map(([q])=>q.q)}).catch(()=>{});
+  const doc={mode:'practice',exam:S.exam,ts:Date.now(),cats,okq:okIds(S.qs,S.ans),badq:badIds(S.qs,S.ans,false),wrong:ans.filter(([q,a])=>a!==q.a).map(([q])=>q.wl||q.q)};
+  if(S.fb) doc.fb=true;
+  saveDoc(doc).catch(()=>{});
+  return {r,t:ans.length};
+}
+// Avslutt temaøving eller feilbank og gå til menyen. Feilbanken gir en kort oppsummering.
+function endPractice(){
+  const fb=S.fb, res=savePractice();
+  if(fb&&res){const left=fbItems().length;TFLASH={ok:res.r===res.t,title:`Feilbanken: ${res.r} av ${res.t} riktige.`,text:left?`${left} spørsmål igjen i feilbanken.`:'Feilbanken er tom.'}}
+  S=null; startView();
 }
 function finish(){
   clearInterval(tick);S.done=true;
@@ -790,7 +1161,7 @@ function finish(){
   if(S.mode==='exam'&&dbRef){
     const cs={};S.qs.forEach((q,k)=>{cs[q.c]=cs[q.c]||{r:0,t:0};cs[q.c].t++;if(S.ans[k]===q.a)cs[q.c].r++});
     const right=S.qs.filter((q,k)=>S.ans[k]===q.a).length;
-    dbRef.add({mode:'exam',exam:S.exam,wrong:S.qs.filter((q,k)=>S.ans[k]!==q.a).map(q=>q.q),ts:Date.now(),right,total:S.qs.length,secs:C.secs-Math.max(S.left,0),pass:right>=C.pass,unanswered:S.ans.filter(a=>a===null).length,cats:cs})
+    saveDoc({mode:'exam',exam:S.exam,wrong:S.qs.filter((q,k)=>S.ans[k]!==q.a).map(q=>q.wl||q.q),okq:okIds(S.qs,S.ans),badq:badIds(S.qs,S.ans,true),ts:Date.now(),right,total:S.qs.length,secs:C.secs-Math.max(S.left,0),pass:right>=C.pass,unanswered:S.ans.filter(a=>a===null).length,cats:cs})
       .then(()=>{S.saved=true;const e=document.getElementById('saved');if(e)e.textContent='Resultatet er lagret.'},()=>{const e=document.getElementById('saved');if(e)e.textContent='Resultatet ble ikke lagret. Nettleseren tillater ikke lagring.'});
   }
   resultView();
@@ -833,7 +1204,7 @@ function loadQ(){
     fetch(CURL).then(r=>r.ok?r.json():null).catch(()=>null)
   ]).then(([d,c])=>{
     const q=arr(d,'questions'); if(!q||!q.length) throw new Error('tom');
-    Q=q; CARDS=arr(c,'cards')||[];
+    Q=q; CARDS=arr(c,'cards')||[]; Q.forEach(x=>{QTXT[x.q]=x.id});
     CARDS.forEach(k=>k.q.forEach(t=>{if(!CARDQ[t])CARDQ[t]=k.id}));
     startView();
   }).catch(()=>{app.innerHTML='<div class="panel start-body"><h2>Kunne ikke laste spørsmålene</h2><p>Sjekk nettforbindelsen og prøv igjen.</p><div><button class="btn" id="retry">Prøv igjen</button></div></div>';document.getElementById('retry').onclick=()=>{app.innerHTML='<p class="disc">Laster spørsmål …</p>';loadQ()}});
