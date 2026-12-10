@@ -1,6 +1,6 @@
 # Droneteori
 
-Øveprøve og studieverktøy for droneeksamen A2 og STS: [droneteori.ertvag.no](https://droneteori.ertvag.no)
+Øveprøve og studieverktøy for droneeksamen A2 og STS: [droneteori.app](https://droneteori.app)
 
 © 2026 Stian Ertvåg
 
@@ -27,13 +27,13 @@ Droneteori er åpen kildekode med to lisenser:
 
 Du kan kopiere, endre, videreutvikle og publisere Droneteori, også i en egen versjon, så lenge du følger lisensene. Det betyr blant annet:
 
-1. **Opphavsangivelsen skal beholdes:** «Droneteori © Stian Ertvåg» med lenke til https://droneteori.ertvag.no.
+1. **Opphavsangivelsen skal beholdes:** «Droneteori © Stian Ertvåg» med lenke til https://droneteori.app.
 2. **Samme lisens:** Endrede versjoner skal ha samme lisens, AGPL-3.0 for koden og CC BY-SA 4.0 for innholdet. Kildekoden skal være tilgjengelig for brukerne.
 3. **Endringer skal gå fram:** Det skal være tydelig at versjonen er endret, og av hvem.
 
 ### Tilleggsvilkår etter AGPL-3.0 § 7 b)
 
-Alle kopier og endrede versjoner av koden skal vise opphavsangivelsen «Droneteori © Stian Ertvåg» med lenke til https://droneteori.ertvag.no synlig i brukergrensesnittet, sammen med informasjon om lisensene.
+Alle kopier og endrede versjoner av koden skal vise opphavsangivelsen «Droneteori © Stian Ertvåg» med lenke til https://droneteori.app synlig i brukergrensesnittet, sammen med informasjon om lisensene.
 
 ### Navn og logo (tilleggsvilkår etter AGPL-3.0 § 7 e)
 
