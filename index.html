@@ -216,6 +216,9 @@ h3.sub{margin:6px 0 0;font:600 17px/1.2 var(--display)}
 .dots{display:flex;gap:5px;flex:none}
 .dots i{width:12px;height:12px;border-radius:50%;border:2px solid var(--line)}
 .rs-ready .dots i.on{background:var(--ok);border-color:var(--ok)}.rs-near .dots i.on{background:var(--sky);border-color:var(--sky)}.rs-not .dots i.on{background:var(--accent);border-color:var(--accent)}
+.rchance{margin:0;font-size:15px}
+.rchance span{color:var(--muted)}
+.rstale{margin:0;font-size:14px;color:var(--muted);padding:8px 12px;border-radius:8px;background:var(--bg)}
 .rnext{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:15px}
 .rnext>span{color:var(--muted)}
 details.more{border-top:1px solid var(--line);padding-top:10px}
@@ -305,6 +308,9 @@ details.more[open]>summary{margin-bottom:8px}
 .inst img{border-radius:11px}
 .inst-t b{font:600 17px/1.2 var(--display)}
 .inst-t p{margin:4px 0 0;font-size:14px;color:var(--muted);max-width:60ch}
+.inst-t ol{margin:6px 0 0;padding-left:20px;display:grid;gap:4px;font-size:14px;color:var(--fg);max-width:60ch}
+.inst-t li::marker{color:var(--muted);font-variant-numeric:tabular-nums}
+.inst-t p.inst-note{font-size:13px;margin-top:8px}
 .inst .row{grid-column:1/-1;display:flex;gap:8px;flex-wrap:wrap}
 .ico{vertical-align:-3px;color:var(--sky)}
 @media (max-width:480px){.modes button{font-size:16px;padding:10px 12px}.kfacts,.scard p{font-size:16px}}
@@ -372,7 +378,9 @@ function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor
 function prep(x){const v=x.gen?x.make():x, idx=shuffle([0,1,2,3]);return {id:x.id,gid:x.gen?x.id:null,wl:x.gen?'Regneoppgave: '+x.t:null,c:x.c,q:v.q,e:v.e,calc:!!(x.calc||x.gen),o:idx.map(i=>v.o[i]),a:idx.indexOf(0)}}
 const esc=s=>String(s).replace(/[&<>"]/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[m]));
 const fmt=s=>String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');
-const mine=()=>(HIST||[]).filter(h=>examOf(h)===EX);
+// En prøve uten ett eneste svar (levert med en gang) sier ingenting om kunnskap og holdes utenfor overalt.
+const blank=h=>h.mode==='exam'&&h.total>0&&h.unanswered===h.total;
+const mine=()=>(HIST||[]).filter(h=>examOf(h)===EX&&!blank(h));
 
 // Temaer som har fått nytt navn, slik at eldre forsøk fortsatt teller i statistikken
 const OLDCAT={"Prosedyrer og menneskelige faktorer":()=>EX==='a2'?O_:P,"Operative prosedyrer og bakkeområde":()=>O_};
@@ -475,16 +483,45 @@ if(PWA){
   addEventListener('appinstalled',()=>{instEvt=null;instPut('done');renderInstall()});
   if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost')) addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
 }
+// iOS har ingen installer-knapp. Veien dit avhenger av nettleseren:
+// Safari i iOS 26 skjuler Del-knappen bak ••• i standardoppsettet, Chrome har den i adressefeltet,
+// og innebygde nettlesere i andre apper (Facebook, Instagram o.l.) har ikke valget i det hele tatt.
+const UA=navigator.userAgent;
+const iosBrowser=()=>/FBAN|FBAV|FB_IAB|Instagram|LinkedInApp|Snapchat|Line\/|GSA\/|Pinterest|musical_ly|TikTok/i.test(UA)?'inapp'
+  :/CriOS/.test(UA)?'chrome':/FxiOS|EdgiOS|OPiOS|OPT\//.test(UA)?'other':'safari';
+const MORE_SVG='<svg class="ico" viewBox="0 0 24 24" width="18" height="18" role="img" aria-label="Mer-knappen (tre prikker)"><circle cx="5" cy="12" r="2" fill="currentColor"/><circle cx="12" cy="12" r="2" fill="currentColor"/><circle cx="19" cy="12" r="2" fill="currentColor"/></svg>';
+function iosSteps(){
+  const host=esc(location.host||'dronetest.ertvag.no'), keep=HIST&&HIST.length?'<p class="inst-note">Resultatene dine blir ikke med automatisk til appen. Flytt dem under «Lagring og data».</p>':'';
+  switch(iosBrowser()){
+    case 'inapp': return {t:'Åpne siden i Safari først',h:`<p>Siden er åpnet inne i en annen app, og der kan den ikke legges på hjemskjermen. Åpne menyen i appen, velg «Åpne i Safari» (eller «Åpne i nettleser»), og følg tipset der.</p>`};
+    case 'chrome': return {t:'Legg Dronetest på hjemskjermen',h:`<ol>
+      <li>Trykk på Del-knappen ${SHARE_SVG} til høyre i adressefeltet øverst. Ser du ikke adressefeltet, ruller du litt opp.</li>
+      <li>Velg «Legg til på Hjem-skjerm».</li>
+      <li>Trykk «Legg til».</li></ol>${keep}`};
+    case 'other': return {t:'Legg Dronetest på hjemskjermen',h:`<p>Åpne Del-menyen ${SHARE_SVG} i nettleseren og velg «Legg til på Hjem-skjerm». Finner du ikke valget, åpner du ${host} i Safari og legger den til derfra.</p>${keep}`};
+    default: return {t:'Legg Dronetest på hjemskjermen',h:`<ol>
+      <li>Trykk på ${MORE_SVG} ved adressefeltet og velg «Del». Ser du Del-knappen ${SHARE_SVG} direkte, trykker du på den.</li>
+      <li>Bla ned i listen og velg «Legg til på Hjem-skjerm».</li>
+      <li>Trykk «Legg til».</li></ol>
+      <p class="inst-note">Mangler valget? Da er siden trolig åpnet inne i en annen app. Åpne den i Safari først.</p>${keep}`};
+  }
+}
+const canInstall=()=>PWA&&!isStandalone()&&(!!instEvt||isIOS);
 // Vises på startsiden til brukeren har installert eller lukket den. «Ikke nå» skjuler den i 30 dager.
+// Når hintet er lukket, ligger en lenke i bunnteksten som viser det igjen.
 function renderInstall(){
   const el=document.getElementById('inst'); if(!el) return;
-  const st=instGet(), later=st.s==='later'&&Date.now()-st.ts<30*864e5;
-  if(!PWA||isStandalone()||st.s==='done'||later||(!instEvt&&!isIOS)){el.innerHTML='';return}
-  const ios=!instEvt;
+  const st=instGet(), later=st.s==='later'&&Date.now()-st.ts<30*864e5, show=canInstall()&&st.s!=='done'&&!later;
+  const foot=document.querySelector('.foot'); let lk=document.getElementById('instShow');
+  if(foot&&canInstall()&&!show&&!lk){foot.insertAdjacentHTML('beforeend','<p><button type="button" class="linkbtn" id="instShow">Slik legger du Dronetest på hjemskjermen</button></p>');lk=document.getElementById('instShow');
+    lk.onclick=()=>{instPut('');renderInstall();const i=document.getElementById('inst');if(i)i.scrollIntoView({block:'start',behavior:'smooth'})}}
+  else if(lk&&show) lk.parentNode.remove();
+  if(!show){el.innerHTML='';return}
+  const ios=!instEvt, k=ios?iosSteps():null;
   el.innerHTML=`<div class="inst" role="region" aria-label="Installer Dronetest">
     <img src="icons/icon-192.png" alt="" width="48" height="48">
-    <div class="inst-t"><b>Legg Dronetest på hjemskjermen</b>
-      <p>${ios?`Trykk på Del-knappen ${SHARE_SVG} i nettleseren og velg «Legg til på Hjem-skjerm». Resultater du har lagret i nettleseren, blir ikke med over til appen.`:'Da åpnes Dronetest som en app, rett fra hjemskjermen. Den fungerer også uten nett.'}</p></div>
+    <div class="inst-t"><b>${ios?k.t:'Legg Dronetest på hjemskjermen'}</b>
+      ${ios?k.h:'<p>Da åpnes Dronetest som en app, rett fra hjemskjermen. Den fungerer også uten nett.</p>'}</div>
     <div class="row">${ios?'<button class="btn small" id="instOk">Skjønner</button>':'<button class="btn small" id="instGo">Installer</button><button class="btn ghost small" id="instNo">Ikke nå</button>'}</div>
   </div>`;
   const on=(x,f)=>{const e=document.getElementById(x);if(e)e.onclick=f};
@@ -661,13 +698,13 @@ const QTXT={};
 function qHist(){
   if(QH&&QH_SRC===HIST) return QH;
   const m={}, firsts=[], get=id=>m[id]||(m[id]={n:0,ok:0,last:0,bank:false,streak:0});
-  (HIST||[]).filter(h=>!h.summary).slice().sort((a,b)=>a.ts-b.ts).forEach(h=>{
+  (HIST||[]).filter(h=>!h.summary&&!blank(h)).slice().sort((a,b)=>a.ts-b.ts).forEach(h=>{
     const full=Array.isArray(h.okq)||Array.isArray(h.badq);
     const evs=full?[...(h.okq||[]).map(id=>[id,true]),...(h.badq||[]).map(id=>[id,false])]
                   :(h.wrong||[]).map(t=>[QTXT[t],false]).filter(e=>e[0]);
     evs.forEach(([id,okv])=>{
       const s=get(id);
-      if(full&&s.n===0) firsts.push({id,ok:okv});
+      if(full&&s.n===0) firsts.push({id,ok:okv,ts:h.ts});
       s.n++; s.last=h.ts; if(okv) s.ok++;
       if(!okv){s.bank=true;s.streak=0}
       else if(s.bank&&++s.streak>=2){s.bank=false;s.streak=0}
@@ -711,46 +748,108 @@ function renderFb(){
   const b=document.getElementById('fbgo'); if(b) b.onclick=startFb;
 }
 
+// ---------- Temaøving ----------
+// Spørsmål du ikke har sett, kommer først. Da gir øvingen raskt et bedre grunnlag for beståttsjansen.
+function startTopic(c){
+  const H=qHist().m, it=pool(c), nu=it.filter(x=>!(H[x.id]&&H[x.id].n));
+  S={mode:'practice',exam:EX,cat:c,qs:[...shuffle(nu),...shuffle(it.filter(x=>!nu.includes(x)))].map(prep),i:0,done:false};
+  S.ans=Array(S.qs.length).fill(null);S.fl=Array(S.qs.length).fill(false);
+  quizView();
+}
+
 // ---------- Klar for eksamen? ----------
-// Fem kriterier som til sammen sier noe om du kan stoffet, ikke bare husker svarene.
+// Beregnet beståttsjanse pluss tre minstekrav. Alle grenser regnes ut fra prøvens lengde og beståttgrense.
+// Sjansen bygger bare på svar på spørsmål du ser for første gang (fra alle moduser), fordi eksamen består av
+// spørsmål du ikke har sett. Gjentatte spørsmål måler hukommelse og ville gitt for høyt anslag.
+//  - Treffprosent per tema, vektet etter hvor mange spørsmål temaet har på prøven.
+//  - Nyere svar teller mer (halveringstid RD_HALF dager), så gammel kunnskap gradvis teller mindre.
+//  - Et forsiktig startpunkt tilsvarende RD_PRIOR svar på beståttgrensen, så få svar ikke gir et for høyt anslag.
+//  - Usikkerheten følger mengden svar: P(bestått) = P(minst «pass» riktige av n) i en beta-binomisk fordeling.
+// Målet ligger fast: Klar krever minst 90 % beregnet sjanse, Nesten klar minst 75 %.
+// Eldre prøveeksamener (før svar ble lagret per spørsmål) har bare antall riktige per tema. De teller med
+// faktor RD_LEGACY, fordi noen av spørsmålene kan ha vært gjentakelser.
+const RD_HALF=21, RD_PRIOR=10, RD_READY=.9, RD_NEAR=.75, RD_TOPIC=.7, RD_TOPIC_N=8, RD_DAYS=30, RD_LEGACY=.8;
+function bbSF(n,m,a,b){ // P(X>=m) for X ~ BetaBinomial(n,a,b)
+  let p=1; for(let i=0;i<n;i++) p*=(b+i)/(a+b+i);
+  let s=m<=0?p:0;
+  for(let k=0;k<n;k++){p*=(n-k)/(k+1)*(k+a)/(n-k-1+b); if(k+1>=m) s+=p}
+  return Math.min(1,Math.max(0,s));
+}
+function readiness(){
+  const C=cfg(), H=qHist(), now=Date.now(), p0=C.pass/C.n, of=new Map(allItems().map(x=>[x.id,x.c]));
+  const T={}; C.cats.forEach(c=>T[c]={n:0,k:0,w:0,wk:0,need:Math.min(RD_TOPIC_N,Math.ceil(pool(c).length/2))});
+  const decay=ts=>Math.pow(.5,Math.max(0,now-(ts||now))/(RD_HALF*864e5));
+  let newest=0;
+  H.firsts.forEach(f=>{const c=of.get(f.id); if(!c||!T[c]) return;
+    const w=decay(f.ts); const t=T[c]; t.n++; t.w+=w; if(f.ok){t.k++;t.wk+=w} newest=Math.max(newest,f.ts||0)});
+  mine().filter(h=>h.mode==='exam'&&!h.summary&&!Array.isArray(h.okq)&&!Array.isArray(h.badq)&&h.cats).forEach(h=>{
+    const w=decay(h.ts)*RD_LEGACY; newest=Math.max(newest,h.ts||0);
+    Object.entries(h.cats).forEach(([c0,v])=>{const c=OLDCAT[c0]?OLDCAT[c0]():c0, t=T[c]; if(!t||!v.t) return;
+      t.n+=v.t*RD_LEGACY; t.k+=v.r*RD_LEGACY; t.w+=v.t*w; t.wk+=v.r*w})});
+  let pbar=0, wsum=0, nNew=0;
+  C.cats.forEach(c=>{const t=T[c], w0=RD_PRIOR*C.mix[c]/C.n;
+    t.mu=(t.wk+w0*p0)/(t.w+w0); t.acc=t.w?t.wk/t.w:0; t.n=Math.round(t.n); pbar+=C.mix[c]*t.mu/C.n; wsum+=t.w; nNew+=t.n});
+  const str=wsum+RD_PRIOR, pp=bbSF(C.n,C.pass,pbar*str,(1-pbar)*str);
+  const ex=mine().filter(h=>h.mode==='exam'&&!h.summary).sort((a,b)=>b.ts-a.ts), last2=ex.slice(0,2);
+  const inTime=h=>!C.timeKnown||h.secs==null||h.secs<C.secs, passed=h=>h.right>=C.pass;
+  const fresh=h=>now-h.ts<=RD_DAYS*864e5;
+  const exOk=last2.length===2&&last2.every(h=>passed(h)&&inTime(h)&&fresh(h));
+  const short=C.cats.filter(c=>T[c].n<T[c].need).sort((a,b)=>T[a].n/T[a].need-T[b].n/T[b].need);
+  const dataOk=nNew>=3*C.n&&!short.length;
+  // Tema-kravet bruker din egen treffprosent i temaet (nyere svar teller mer), ikke det forsiktige anslaget,
+  // så tallet stemmer med det du ser under Resultater.
+  const rated=C.cats.filter(c=>T[c].n>=T[c].need), weak=rated.filter(c=>T[c].acc<RD_TOPIC).sort((a,b)=>T[a].acc-T[b].acc);
+  const lowest=C.cats.slice().sort((a,b)=>(T[a].n?T[a].acc:T[a].mu)-(T[b].n?T[b].acc:T[b].mu))[0];
+  const ageDays=newest?Math.floor((now-newest)/864e5):null;
+  return {C,T,pp,pbar,nNew,ex,last2,exOk,inTime,passed,fresh,short,dataOk,rated,weak,lowest,ageDays,stale:ageDays!==null&&ageDays>RD_DAYS,topicOk:!weak.length&&rated.length===C.cats.length};
+}
 function renderReady(){
   const el=document.getElementById('ready'); if(!el) return;
-  const C=cfg(), ex=mine().filter(h=>h.mode==='exam'&&!h.summary).sort((a,b)=>b.ts-a.ts);
+  const ex=mine().filter(h=>h.mode==='exam'&&!h.summary);
   if(!dbRef||!HIST||!ex.length){el.innerHTML='';return}
-  const last=ex.slice(0,3), H=qHist(), items=allItems(), ids=new Set(items.map(x=>x.id));
-  const seen=items.filter(x=>H.m[x.id]&&H.m[x.id].n>0).length, cov=seen/items.length;
-  const avg=last.reduce((a,h)=>a+h.right/h.total,0)/last.length, passN=last.filter(h=>h.right>=C.pass).length;
-  const fs=H.firsts.filter(f=>ids.has(f.id)).slice(-40), fsAcc=fs.length?fs.filter(f=>f.ok).length/fs.length:0;
-  const cs={};
-  last.forEach(h=>Object.entries(h.cats||{}).forEach(([c0,v])=>{const c=OLDCAT[c0]?OLDCAT[c0]():c0;cs[c]=cs[c]||{r:0,t:0};cs[c].r+=v.r;cs[c].t+=v.t}));
-  const tw=Object.entries(cs).filter(([c,v])=>v.t>=3&&C.cats.includes(c)).sort((a,b)=>a[1].r/a[1].t-b[1].r/b[1].t)[0];
-  const twp=tw?tw[1].r/tw[1].t:1, fbN=fbItems().length, enough=last.length>=3;
+  const R=readiness(), C=R.C, lc=c=>c.toLowerCase(), pct=x=>Math.round(x*100)+' %', nq=n=>`${n} ${n===1?'nytt spørsmål':'nye spørsmål'}`;
+  const band=R.pp>=RD_READY?'høy':R.pp>=RD_NEAR?'middels':'lav';
+  const need3=3*C.n;
+  const exV=R.last2.length<2?`${R.last2.length} av 2 tatt`
+    :!R.fresh(R.last2[0])?`siste prøveeksamen var for ${Math.floor((Date.now()-R.last2[0].ts)/864e5)} dager siden`
+    :R.last2.some(h=>!R.fresh(h))?`den nest siste er over ${RD_DAYS} dager gammel`
+    :R.last2.some(h=>!R.inTime(h))?'tiden gikk ut på en av dem'
+    :`${R.last2.filter(R.passed).length} av 2 bestått`;
+  const dataV=R.nNew<need3?`${R.nNew} av ${need3} nye spørsmål`
+    :R.short.length?`for få i ${lc(R.short[0])} (${R.T[R.short[0]].n} av ${R.T[R.short[0]].need})`:`${nq(R.nNew)}`;
+  const topV=R.weak.length?`svakest: ${lc(R.weak[0])}, ${pct(R.T[R.weak[0]].acc)}`
+    :R.rated.length<C.cats.length?`${R.rated.length} av ${C.cats.length} tema har nok svar`
+    :`svakest: ${lc(R.lowest)}, ${pct(R.T[R.lowest].acc)}`;
   const crit=[
-    {ok:enough&&avg>=.85,t:'Snitt på minst 85 % på de tre siste prøveeksamenene',v:enough?`${Math.round(avg*100)} %`:`${last.length} av 3 prøver tatt`},
-    {ok:enough&&passN===3,t:'Bestått alle de tre siste',v:`${passN} av ${last.length} bestått`},
-    {ok:fs.length>=20&&fsAcc>=.8,t:'Minst 80 % riktig på spørsmål du ser for første gang',v:fs.length<20?`trenger flere nye spørsmål (${fs.length} av 20)`:`${Math.round(fsAcc*100)} %`},
-    {ok:cov>=.75,t:'Sett minst 75 % av spørsmålene',v:`${seen} av ${items.length}`},
-    {ok:twp>=.7,t:'Ingen tema under 70 % på de siste prøvene',v:tw?`svakest: ${tw[0].toLowerCase()}, ${Math.round(twp*100)} %`:'ingen data ennå'}
+    {ok:R.pp>=RD_READY,t:'Beregnet beståttsjanse på minst 90 %',v:`du ligger an til omtrent ${Math.round(R.pbar*C.n)} av ${C.n} riktige (krav: ${C.pass})`},
+    {ok:R.dataOk,t:`Nok grunnlag: minst ${need3} nye spørsmål og ${RD_TOPIC_N} i hvert tema`,v:dataV},
+    {ok:R.exOk,t:`De to siste prøveeksamenene bestått${C.timeKnown?' innen tiden':''}, siste ${RD_DAYS} dager`,v:exV},
+    {ok:R.topicOk,t:`Alle tema på minst ${Math.round(RD_TOPIC*100)} %`,v:topV}
   ];
   const n=crit.filter(c=>c.ok).length;
-  const st=n===crit.length?['ready','Klar for eksamen']:enough&&avg>=C.pass/C.n&&passN===3?['near','Nesten klar']:['not','Ikke klar ennå'];
+  const st=n===crit.length?['ready','Klar for eksamen']:R.pp>=RD_NEAR?['near','Nesten klar']:['not','Ikke klar ennå'];
+  const fbN=fbItems().length, hasCards=c=>cardsFor().some(k=>k.c===c);
   let next=null;
-  if(!enough) next={t:`Ta ${3-last.length===1?'én prøveeksamen':(3-last.length)+' prøveeksamener'} til`,a:'go'};
-  else if(twp<.7&&cardsFor().some(k=>k.c===tw[0])) next={t:`Studer ${tw[0].toLowerCase()}`,a:'study',c:tw[0]};
+  if(R.last2.length<2) next={t:`Ta ${R.last2.length?'én prøveeksamen til':'en prøveeksamen'}`,a:'go'};
+  else if(R.stale) next={t:'Ta en ny prøveeksamen for å oppdatere anslaget',a:'go'};
+  else if(R.weak.length) next=hasCards(R.weak[0])?{t:`Studer ${lc(R.weak[0])}`,a:'study',c:R.weak[0]}:{t:`Øv på ${lc(R.weak[0])}`,a:'topic',c:R.weak[0]};
+  else if(!R.dataOk) next={t:`Øv på ${lc(R.short[0]||R.lowest)} for å se nye spørsmål`,a:'topic',c:R.short[0]||R.lowest};
   else if(fbN) next={t:`Øv på feilbanken (${fbN})`,a:'fb'};
-  else if(cov<.75) next={t:'Øv på tema for å se flere spørsmål',a:'topics'};
-  else if(n<crit.length) next={t:'Ta en ny prøveeksamen',a:'go'};
+  else if(!R.exOk) next={t:'Ta en ny prøveeksamen',a:'go'};
+  else if(R.pp<RD_READY) next={t:`Øv på ${lc(R.lowest)}`,a:'topic',c:R.lowest};
   el.innerHTML=`<section class="panel start-body status rs-${st[0]}" aria-labelledby="h-status">
     <div class="rhead"><div><span class="kicker">Status</span><h2 id="h-status">${st[1]}</h2></div>
       <span class="dots" role="img" aria-label="${n} av ${crit.length} kriterier oppfylt">${crit.map(c=>`<i class="${c.ok?'on':''}"></i>`).join('')}</span></div>
+    <p class="rchance">Beregnet beståttsjanse: <b>${band}</b> <span>· basert på ${nq(R.nNew)}</span></p>
+    ${R.stale?`<p class="rstale">Det er ${R.ageDays} dager siden du sist øvde på denne prøven. Eldre svar teller mindre, så anslaget er mer usikkert enn resultatene dine tilsier.</p>`:''}
     ${next?`<div class="rnext"><span>Neste steg:</span> ${next.a==='go'?`<b>${esc(next.t)}</b>`:`<button class="btn ghost small" id="rnext">${esc(next.t)}</button>`}</div>`:''}
     <details class="more"><summary>Se kriteriene · ${n} av ${crit.length} oppfylt</summary>
       <ul class="crit">${crit.map(c=>`<li class="${c.ok?'ok':''}"><span class="ci" aria-hidden="true">${c.ok?'✓':''}</span><span>${esc(c.t)}<small>${esc(c.v)}</small></span><span class="sr">${c.ok?'Oppfylt':'Ikke oppfylt'}</span></li>`).join('')}</ul>
-      <p class="note">Et anslag ut fra resultatene dine her, ikke en garanti. Den ekte prøven har andre formuleringer.</p>
+      <p class="note">Beståttsjansen regnes ut fra svarene dine på spørsmål du ser for første gang, fordi de ligner mest på eksamen. Nyere svar teller mer, og med få svar er anslaget forsiktig. Det er et anslag, ikke en garanti. Den ekte prøven har andre formuleringer.</p>
     </details>
   </section>`;
   const b=document.getElementById('rnext');
-  if(b) b.onclick=()=>{if(next.a==='go')document.getElementById('go').click();else if(next.a==='study')studyCategory(next.c);else if(next.a==='fb')startFb();else{const t=document.querySelector('.topics');if(t)t.scrollIntoView({block:'center'})}};
+  if(b) b.onclick=()=>{if(next.a==='study')studyCategory(next.c);else if(next.a==='fb')startFb();else if(next.a==='topic')startTopic(next.c)};
 }
 
 // ---------- Meld feil ----------
@@ -802,12 +901,12 @@ function examDayHtml(){
   return `<details class="panel exday more-panel"><summary>Slik foregår eksamen</summary>
     <ul class="kfacts">
       <li>Bestill time på forhånd hos Statens vegvesen. Prøven tas på en trafikkstasjon.</li>
-      <li>Ta med gyldig legitimasjon og fødselsnummer eller D-nummer. Du betaler ved oppmøte.</li>
+      <li>Ta med gyldig legitimasjon. Du betaler ved oppmøte.</li>
       <li>Prøven tilbys på bokmål og engelsk.</li>
       ${a2?`<li>Før A2-eksamen må du ha tatt A1/A3-kurs og -eksamen på flydrone.no og gjennomført praktisk egentrening.</li>
       <li>30 spørsmål og 60 minutter. Du må ha minst 23 riktige. Ved regneoppgaver vises en kalkulator på skjermen.</li>`
-      :`<li>${C.n} spørsmål. Du må ha minst ${C.pass} riktige. Tidsgrensen er ikke publisert.</li>
-      <li>${EX==='a2sts'?'Prøven er for deg som har A2-kompetansebevis.':'Prøven forutsetter kunnskapen fra A1/A3.'} Etter bestått teoriprøve trenger du praktisk opplæring og vurdering for scenarioet du skal fly.</li>`}
+      :`<li>${C.n} spørsmål. Du må ha minst ${C.pass} riktige.</li>
+      <li>${EX==='a2sts'?'Prøven er for deg som har A2-kompetansebevis, og forutsetter at du kan resten av STS-pensumet.':'Prøven forutsetter at du kan hele STS-pensumet.'} Etter bestått teoriprøve trenger du praktisk opplæring og vurdering for scenarioet du skal fly.</li>`}
     </ul>
     <h3>Tips på prøvedagen</h3>
     <ul class="kfacts">
@@ -895,12 +994,7 @@ function startView(){
     tick=setInterval(()=>{S.left--; if(S.left<=0){finish()} else updTimer()},1000);
     quizView();
   };
-  app.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{
-    const c=cats[+b.dataset.c];
-    S={mode:'practice',exam:EX,cat:c,qs:shuffle(pool(c)).map(prep),i:0,done:false};
-    S.ans=Array(S.qs.length).fill(null);S.fl=Array(S.qs.length).fill(false);
-    quizView();
-  });
+  app.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>startTopic(cats[+b.dataset.c]));
 }
 
 // ---------- Studiemodus: oversikt ----------
@@ -1168,10 +1262,11 @@ function endPractice(){
 function finish(){
   clearInterval(tick);S.done=true;
   const C=EXAMS[S.exam];
-  if(S.mode==='exam'&&dbRef){
+  S.blank=S.mode==='exam'&&S.ans.every(a=>a===null);
+  if(S.mode==='exam'&&dbRef&&!S.blank){
     const cs={};S.qs.forEach((q,k)=>{cs[q.c]=cs[q.c]||{r:0,t:0};cs[q.c].t++;if(S.ans[k]===q.a)cs[q.c].r++});
     const right=S.qs.filter((q,k)=>S.ans[k]===q.a).length;
-    saveDoc({mode:'exam',exam:S.exam,wrong:S.qs.filter((q,k)=>S.ans[k]!==q.a).map(q=>q.wl||q.q),okq:okIds(S.qs,S.ans),badq:badIds(S.qs,S.ans,true),ts:Date.now(),right,total:S.qs.length,secs:C.secs-Math.max(S.left,0),pass:right>=C.pass,unanswered:S.ans.filter(a=>a===null).length,cats:cs})
+    saveDoc({mode:'exam',exam:S.exam,wrong:S.qs.filter((q,k)=>S.ans[k]!==q.a).map(q=>q.wl||q.q),okq:okIds(S.qs,S.ans),badq:badIds(S.qs,S.ans,false),skipq:S.qs.filter((q,k)=>S.ans[k]===null).map(q=>q.id),ts:Date.now(),right,total:S.qs.length,secs:C.secs-Math.max(S.left,0),pass:right>=C.pass,unanswered:S.ans.filter(a=>a===null).length,cats:cs})
       .then(()=>{S.saved=true;const e=document.getElementById('saved');if(e)e.textContent='Resultatet er lagret.'},()=>{const e=document.getElementById('saved');if(e)e.textContent='Resultatet ble ikke lagret. Nettleseren tillater ikke lagring.'});
   }
   resultView();
@@ -1190,7 +1285,7 @@ function resultView(){
     <div class="eyebrow">Resultat · ${esc(C.label)}</div>
     <div class="verdict ${pass?'pass':'fail'}">${pass?'Bestått':'Ikke bestått'}</div>
     <div>${right} av ${T} riktige (${Math.round(right/T*100)} %). Krav: ${C.pass}. Brukt tid: ${fmt(used)}.</div>
-    <div class="disc" id="saved" style="margin-top:0">${S.saved?'Resultatet er lagret.':dbRef?'Lagrer …':''}</div>
+    <div class="disc" id="saved" style="margin-top:0">${S.blank?'Ikke lagret, fordi ingen spørsmål ble besvart.':S.saved?'Resultatet er lagret.':dbRef?'Lagrer …':''}</div>
   </div>
   <div class="panel">
     <h3>Per tema</h3>
