@@ -1,8 +1,8 @@
 // SPDX-License-Identifier: AGPL-3.0-only
-// Droneteori © 2026 Stian Ertvåg – https://droneteori.ertvag.no
+// Droneteori © 2026 Stian Ertvåg – https://droneteori.app
 // Service worker: gjør at Droneteori kan installeres og brukes uten nett.
 // Henter alltid nyeste versjon når du er på nett, og bruker lagret kopi når du ikke er det.
-const CACHE='droneteori-v1';
+const CACHE='droneteori-v2';
 const SHELL=['./','index.html','manifest.webmanifest','icons/icon-192.png','icons/icon-512.png','icons/apple-touch-icon.png','icons/favicon-32.png','icons/favicon.svg'];
 
 self.addEventListener('install',e=>{
