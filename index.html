@@ -1,20 +1,20 @@
 <!doctype html>
 <!--
-  Dronetest – øveprøve og studieverktøy for droneeksamen A2 og STS
-  © 2026 Stian Ertvåg · https://dronetest.ertvag.no
+  Droneteori – øveprøve og studieverktøy for droneeksamen A2 og STS
+  © 2026 Stian Ertvåg · https://droneteori.ertvag.no
   Kode: AGPL-3.0-only (se LICENSE). Spørsmål og emnekort: CC BY-SA 4.0 (se LICENSE-CONTENT).
-  Tilleggsvilkår etter AGPL-3.0 § 7 b): Opphavsangivelsen «Dronetest © Stian Ertvåg» med lenke til
-  https://dronetest.ertvag.no skal beholdes synlig i brukergrensesnittet i alle kopier og endrede versjoner.
-  Tilleggsvilkår etter AGPL-3.0 § 7 e): Lisensen gir ikke rett til å bruke navnet «Dronetest» eller logoen
+  Tilleggsvilkår etter AGPL-3.0 § 7 b): Opphavsangivelsen «Droneteori © Stian Ertvåg» med lenke til
+  https://droneteori.ertvag.no skal beholdes synlig i brukergrensesnittet i alle kopier og endrede versjoner.
+  Tilleggsvilkår etter AGPL-3.0 § 7 e): Lisensen gir ikke rett til å bruke navnet «Droneteori» eller logoen
   som navn eller kjennetegn på en endret versjon. Se README.md.
 -->
 <html lang="nb">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Dronetest</title>
+<title>Droneteori</title>
 <meta name="description" content="Øveprøve for droneeksamen A2 og STS, med prøveeksamen, temaøving og statistikk.">
-<link rel="canonical" href="https://dronetest.ertvag.no/">
+<link rel="canonical" href="https://droneteori.ertvag.no/">
 <meta name="author" content="Stian Ertvåg">
 <link rel="license" href="https://www.gnu.org/licenses/agpl-3.0.html">
 <link rel="manifest" href="manifest.webmanifest">
@@ -25,7 +25,7 @@
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Dronetest">
+<meta name="apple-mobile-web-app-title" content="Droneteori">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@500;600;700&family=Public+Sans:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap">
@@ -324,7 +324,7 @@ details.more[open]>summary{margin-bottom:8px}
 
 <script>
 // SPDX-License-Identifier: AGPL-3.0-only
-// Dronetest © 2026 Stian Ertvåg – https://dronetest.ertvag.no
+// Droneteori © 2026 Stian Ertvåg – https://droneteori.ertvag.no
 // Riktig svar er alltid o[0] i questions.json; rekkefølgen blandes ved visning.
 // calc:true markerer regneoppgaver (kalkulator vises på skjermen). x angir hvilke prøver spørsmålet hører til.
 const M="Meteorologi", Y="Dronens ytelse", B="Bakkerisiko og tiltak", R="Regelverk og luftrom", P="Menneskelige faktorer";
@@ -332,13 +332,13 @@ const S_="STS-regelverk og spesifikk kategori", O_="Operative prosedyrer", L_="L
 let Q=[];
 // Opphavsangivelse og lisens. Skal beholdes synlig i alle kopier og endrede versjoner (AGPL-3.0 § 7 b).
 const FOOT=`<footer class="foot">
-  <p><b>Dronetest</b> © 2026 Stian Ertvåg · <a href="https://dronetest.ertvag.no/">dronetest.ertvag.no</a></p>
+  <p><b>Droneteori</b> © 2026 Stian Ertvåg · <a href="https://droneteori.ertvag.no/">droneteori.ertvag.no</a></p>
   <p>Koden er lisensiert under <a href="https://www.gnu.org/licenses/agpl-3.0.html">AGPL-3.0</a>, og spørsmålene og emnekortene under <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.no">CC BY-SA 4.0</a>. Du kan kopiere og videreutvikle løsningen, men opphavsangivelsen og lisensen skal beholdes. Leveres uten garanti.</p>
 </footer>`;
 const MSG_NOSAVE='Nettleseren din tillater ikke lagring, så fremgangen din lagres ikke.';
 const LOGO='<defs><linearGradient id="dtgh" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f2812f"/><stop offset="1" stop-color="#d24f0a"/></linearGradient></defs><rect width="512" height="512" rx="120" fill="url(#dtgh)"/><g fill="none" stroke="#fff" stroke-linecap="round"><path d="M208.1 208.1L182.9 182.9M303.9 208.1L329.1 182.9M208.1 303.9L182.9 329.1M303.9 303.9L329.1 329.1" stroke-width="27.0"/><g stroke-width="19.8"><circle cx="139.0" cy="139.0" r="52.2"/><circle cx="373.0" cy="139.0" r="52.2"/><circle cx="139.0" cy="373.0" r="52.2"/><circle cx="373.0" cy="373.0" r="52.2"/></g></g><g fill="#fff"><circle cx="139.0" cy="139.0" r="11.7"/><circle cx="373.0" cy="139.0" r="11.7"/><circle cx="139.0" cy="373.0" r="11.7"/><circle cx="373.0" cy="373.0" r="11.7"/><circle cx="256" cy="256" r="68.4"/></g><path d="M228.1 257.8l21.6 21.6l37.8 -41.4" fill="none" stroke="#e2600f" stroke-width="19.8" stroke-linecap="round" stroke-linejoin="round"/>';
-const QVER='56235014', REPORT_TO='dronetest@ertvag.no';
-const QURL='questions.json?v=56235014', CURL='cards.json?v=5dca6515', PWA=true, EXPORT=true;
+const QVER='303f5a5b', REPORT_TO='droneteori@ertvag.no';
+const QURL='questions.json?v=303f5a5b', CURL='cards.json?v=64077537', PWA=true, EXPORT=true;
 // Prøvetyper. Antall per tema er ikke offisielt, men emnene følger pensum:
 // A2 (AMC1 UAS.OPEN.030): meteorologi, ytelse, bakkerisiko, pluss A2-regler (Luftfartstilsynet) og planlegging/beredskap.
 // STS full (vedlegg A, 8 emner): regelverk, menneskelige faktorer, prosedyrer, luftrisiko, dronekunnskap, meteorologi, ytelse, bakkerisiko.
@@ -475,8 +475,8 @@ let CARDS=[], RET=null;
 let instEvt=null;
 const isStandalone=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
 const isIOS=/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
-function instGet(){try{return JSON.parse(localStorage.getItem('dronetest-install'))||{}}catch(e){return {}}}
-function instPut(v){try{localStorage.setItem('dronetest-install',JSON.stringify({s:v,ts:Date.now()}))}catch(e){}}
+function instGet(){try{return JSON.parse(localStorage.getItem('droneteori-install'))||{}}catch(e){return {}}}
+function instPut(v){try{localStorage.setItem('droneteori-install',JSON.stringify({s:v,ts:Date.now()}))}catch(e){}}
 const SHARE_SVG='<svg class="ico" viewBox="0 0 24 24" width="18" height="18" role="img" aria-label="Del-knappen"><path d="M12 3v12M7.5 7.5 12 3l4.5 4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M8 10H6v10h12V10h-2" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>';
 if(PWA){
   addEventListener('beforeinstallprompt',e=>{e.preventDefault();instEvt=e;renderInstall()});
@@ -491,15 +491,15 @@ const iosBrowser=()=>/FBAN|FBAV|FB_IAB|Instagram|LinkedInApp|Snapchat|Line\/|GSA
   :/CriOS/.test(UA)?'chrome':/FxiOS|EdgiOS|OPiOS|OPT\//.test(UA)?'other':'safari';
 const MORE_SVG='<svg class="ico" viewBox="0 0 24 24" width="18" height="18" role="img" aria-label="Mer-knappen (tre prikker)"><circle cx="5" cy="12" r="2" fill="currentColor"/><circle cx="12" cy="12" r="2" fill="currentColor"/><circle cx="19" cy="12" r="2" fill="currentColor"/></svg>';
 function iosSteps(){
-  const host=esc(location.host||'dronetest.ertvag.no'), keep=HIST&&HIST.length?'<p class="inst-note">Resultatene dine blir ikke med automatisk til appen. Flytt dem under «Lagring og data».</p>':'';
+  const host=esc(location.host||'droneteori.ertvag.no'), keep=HIST&&HIST.length?'<p class="inst-note">Resultatene dine blir ikke med automatisk til appen. Flytt dem under «Lagring og data».</p>':'';
   switch(iosBrowser()){
     case 'inapp': return {t:'Åpne siden i Safari først',h:`<p>Siden er åpnet inne i en annen app, og der kan den ikke legges på hjemskjermen. Åpne menyen i appen, velg «Åpne i Safari» (eller «Åpne i nettleser»), og følg tipset der.</p>`};
-    case 'chrome': return {t:'Legg Dronetest på hjemskjermen',h:`<ol>
+    case 'chrome': return {t:'Legg Droneteori på hjemskjermen',h:`<ol>
       <li>Trykk på Del-knappen ${SHARE_SVG} til høyre i adressefeltet øverst. Ser du ikke adressefeltet, ruller du litt opp.</li>
       <li>Velg «Legg til på Hjem-skjerm».</li>
       <li>Trykk «Legg til».</li></ol>${keep}`};
-    case 'other': return {t:'Legg Dronetest på hjemskjermen',h:`<p>Åpne Del-menyen ${SHARE_SVG} i nettleseren og velg «Legg til på Hjem-skjerm». Finner du ikke valget, åpner du ${host} i Safari og legger den til derfra.</p>${keep}`};
-    default: return {t:'Legg Dronetest på hjemskjermen',h:`<ol>
+    case 'other': return {t:'Legg Droneteori på hjemskjermen',h:`<p>Åpne Del-menyen ${SHARE_SVG} i nettleseren og velg «Legg til på Hjem-skjerm». Finner du ikke valget, åpner du ${host} i Safari og legger den til derfra.</p>${keep}`};
+    default: return {t:'Legg Droneteori på hjemskjermen',h:`<ol>
       <li>Trykk på ${MORE_SVG} ved adressefeltet og velg «Del». Ser du Del-knappen ${SHARE_SVG} direkte, trykker du på den.</li>
       <li>Bla ned i listen og velg «Legg til på Hjem-skjerm».</li>
       <li>Trykk «Legg til».</li></ol>
@@ -513,15 +513,15 @@ function renderInstall(){
   const el=document.getElementById('inst'); if(!el) return;
   const st=instGet(), later=st.s==='later'&&Date.now()-st.ts<30*864e5, show=canInstall()&&st.s!=='done'&&!later;
   const foot=document.querySelector('.foot'); let lk=document.getElementById('instShow');
-  if(foot&&canInstall()&&!show&&!lk){foot.insertAdjacentHTML('beforeend','<p><button type="button" class="linkbtn" id="instShow">Slik legger du Dronetest på hjemskjermen</button></p>');lk=document.getElementById('instShow');
+  if(foot&&canInstall()&&!show&&!lk){foot.insertAdjacentHTML('beforeend','<p><button type="button" class="linkbtn" id="instShow">Slik legger du Droneteori på hjemskjermen</button></p>');lk=document.getElementById('instShow');
     lk.onclick=()=>{instPut('');renderInstall();const i=document.getElementById('inst');if(i)i.scrollIntoView({block:'start',behavior:'smooth'})}}
   else if(lk&&show) lk.parentNode.remove();
   if(!show){el.innerHTML='';return}
   const ios=!instEvt, k=ios?iosSteps():null;
-  el.innerHTML=`<div class="inst" role="region" aria-label="Installer Dronetest">
+  el.innerHTML=`<div class="inst" role="region" aria-label="Installer Droneteori">
     <img src="icons/icon-192.png" alt="" width="48" height="48">
-    <div class="inst-t"><b>${ios?k.t:'Legg Dronetest på hjemskjermen'}</b>
-      ${ios?k.h:'<p>Da åpnes Dronetest som en app, rett fra hjemskjermen. Den fungerer også uten nett.</p>'}</div>
+    <div class="inst-t"><b>${ios?k.t:'Legg Droneteori på hjemskjermen'}</b>
+      ${ios?k.h:'<p>Da åpnes Droneteori som en app, rett fra hjemskjermen. Den fungerer også uten nett.</p>'}</div>
     <div class="row">${ios?'<button class="btn small" id="instOk">Skjønner</button>':'<button class="btn small" id="instGo">Installer</button><button class="btn ghost small" id="instNo">Ikke nå</button>'}</div>
   </div>`;
   const on=(x,f)=>{const e=document.getElementById(x);if(e)e.onclick=f};
@@ -860,18 +860,18 @@ function renderReady(){
 function mailHref(subject,lines){return `mailto:${REPORT_TO}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(lines.join('\n'))}`}
 function reportQ(q,ans){
   const L='ABCD';
-  return mailHref('Feil i spørsmål – Dronetest',[`Spørsmål: ${q.q}`,'',...q.o.map((o,k)=>`${L[k]}. ${o}${k===q.a?'  (fasit)':''}`),'',
+  return mailHref('Feil i spørsmål – Droneteori',[`Spørsmål: ${q.q}`,'',...q.o.map((o,k)=>`${L[k]}. ${o}${k===q.a?'  (fasit)':''}`),'',
     `Mitt svar: ${ans===null||ans===undefined?'ikke besvart':L[ans]}`,`Forklaring: ${q.e}`,'',`Prøve: ${EXAMS[(S&&S.exam)||EX].name} · id: ${q.gid||q.id} · versjon: ${QVER}`,'','Hva er feil?','']);
 }
 const reportHtml=(href,what)=>`<p class="report"><a href="${href}">Meld feil i ${what}</a> <span>(${REPORT_TO})</span></p>`;
 
 // ---------- Flytt fremgangen (bare nettversjonen, der resultatene ligger i nettleseren) ----------
 let TFLASH=null;
-function exportText(){return JSON.stringify({app:'dronetest',v:1,exported:Date.now(),data:lsRead()})}
+function exportText(){return JSON.stringify({app:'droneteori',v:1,exported:Date.now(),data:lsRead()})}
 function importText(txt){
-  let d; try{d=JSON.parse(txt)}catch(e){return [false,'Kunne ikke lese innholdet. Er det en eksport fra Dronetest?']}
-  const a=Array.isArray(d)?d:(d&&d.app==='dronetest'&&Array.isArray(d.data)?d.data:null);
-  if(!a) return [false,'Fant ingen resultater fra Dronetest i innholdet.'];
+  let d; try{d=JSON.parse(txt)}catch(e){return [false,'Kunne ikke lese innholdet. Er det en eksport fra Droneteori?']}
+  const a=Array.isArray(d)?d:(d&&(d.app==='droneteori'||d.app==='dronetest')&&Array.isArray(d.data)?d.data:null);
+  if(!a) return [false,'Fant ingen resultater fra Droneteori i innholdet.'];
   const valid=a.filter(h=>h&&typeof h==='object'&&typeof h.ts==='number'&&(typeof h.mode==='string'||h.summary));
   const cur=lsRead(), key=h=>[h.mode||'s',h.exam||'',h.ts,h.card||''].join('|'), have=new Set(cur.map(key));
   const add=valid.filter(h=>!have.has(key(h)));
@@ -890,7 +890,7 @@ function renderXfer(){
     <p class="note" id="xmsg" role="status"></p></div>`;
   const $=id=>document.getElementById(id), msg=t=>{$('xmsg').textContent=t};
   const done=r=>{if(r[0]){TFLASH={ok:true,title:'Import fullført.',text:r[1]};startView()}else msg(r[1])};
-  $('xdl').onclick=()=>{try{const d=new Date(),p=x=>String(x).padStart(2,'0');const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([exportText()],{type:'application/json'}));a.download=`dronetest-fremgang-${d.getFullYear()}-${p(d.getMonth()+1)}-${p(d.getDate())}.json`;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500);msg('Filen er lastet ned.')}catch(e){msg('Kunne ikke laste ned. Bruk «Kopier som tekst» i stedet.')}};
+  $('xdl').onclick=()=>{try{const d=new Date(),p=x=>String(x).padStart(2,'0');const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([exportText()],{type:'application/json'}));a.download=`droneteori-fremgang-${d.getFullYear()}-${p(d.getMonth()+1)}-${p(d.getDate())}.json`;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500);msg('Filen er lastet ned.')}catch(e){msg('Kunne ikke laste ned. Bruk «Kopier som tekst» i stedet.')}};
   $('xcp').onclick=()=>{const t=exportText();const fb=()=>{$('xpaste').hidden=false;$('xta').value=t;$('xta').select();msg('Kopier teksten i feltet manuelt.')};
     if(navigator.clipboard&&navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(()=>msg('Kopiert. Lim inn teksten på den andre enheten.'),fb); else fb()};
   $('xim').onclick=()=>$('xfile').click();
@@ -928,7 +928,7 @@ function startView(){
   clearInterval(tick); RET=null;
   const C=cfg(), cats=C.cats, nBank=bank().length, study=MODE==='study';
   const head=`
-  <header class="brand"><svg viewBox="0 0 512 512" aria-hidden="true" focusable="false">${LOGO}</svg><span>Dronetest</span></header>
+  <header class="brand"><svg viewBox="0 0 512 512" aria-hidden="true" focusable="false">${LOGO}</svg><span>Droneteori</span></header>
   <div class="hero">
     <div class="exwrap">
       <h1>Droneeksamen <button type="button" class="exsel" id="exbtn" aria-haspopup="listbox" aria-expanded="false" aria-controls="exlist" aria-label="Prøve: ${esc(C.name)}. Bytt prøve"><span class="exval">${esc(C.name)}</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></button></h1>
@@ -1071,7 +1071,7 @@ function cardView(id,res){
     <p>${esc(k.w)}</p>
     <div class="trap"><b>Typisk felle</b><p>${esc(k.f)}</p></div>
     <p class="src">Kilde: ${esc(k.s)}</p>
-    ${reportHtml(mailHref('Feil i emnekort – Dronetest',[`Emnekort: ${k.t} (${k.id})`,`Versjon: ${QVER}`,'','Hva er feil?','']),'emnekortet')}
+    ${reportHtml(mailHref('Feil i emnekort – Droneteori',[`Emnekort: ${k.t} (${k.id})`,`Versjon: ${QVER}`,'','Hva er feil?','']),'emnekortet')}
     ${!res&&!RET?'<p class="hint">Før du sjekker deg selv: prøv å forklare kjernen med egne ord, uten å se på kortet.</p>':''}
     <div class="nav">${actions}</div>
   </article>${FOOT}`;
