@@ -2,7 +2,7 @@
 // Dronetest © 2026 Stian Ertvåg – https://dronetest.ertvag.no
 // Service worker: gjør at Dronetest kan installeres og brukes uten nett.
 // Henter alltid nyeste versjon når du er på nett, og bruker lagret kopi når du ikke er det.
-const CACHE='dronetest-v10';
+const CACHE='dronetest-v11';
 const SHELL=['./','index.html','manifest.webmanifest','icons/icon-192.png','icons/icon-512.png','icons/apple-touch-icon.png','icons/favicon-32.png','icons/favicon.svg'];
 
 self.addEventListener('install',e=>{

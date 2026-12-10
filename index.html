@@ -216,9 +216,9 @@ h3.sub{margin:6px 0 0;font:600 17px/1.2 var(--display)}
 .dots{display:flex;gap:5px;flex:none}
 .dots i{width:12px;height:12px;border-radius:50%;border:2px solid var(--line)}
 .rs-ready .dots i.on{background:var(--ok);border-color:var(--ok)}.rs-near .dots i.on{background:var(--sky);border-color:var(--sky)}.rs-not .dots i.on{background:var(--accent);border-color:var(--accent)}
-.rchance{margin:0;font-size:15px}
-.rchance span{color:var(--muted)}
-.rstale{margin:0;font-size:14px;color:var(--muted);padding:8px 12px;border-radius:8px;background:var(--bg)}
+.rchance{margin:0;font-size:15px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:4px 16px;color:var(--muted)}
+.rchance b{color:var(--fg)}
+.rstale{margin:-8px 0 0;font-size:14px;color:var(--muted)}
 .rnext{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:15px}
 .rnext>span{color:var(--muted)}
 details.more{border-top:1px solid var(--line);padding-top:10px}
@@ -313,7 +313,7 @@ details.more[open]>summary{margin-bottom:8px}
 .inst-t p.inst-note{font-size:13px;margin-top:8px}
 .inst .row{grid-column:1/-1;display:flex;gap:8px;flex-wrap:wrap}
 .ico{vertical-align:-3px;color:var(--sky)}
-@media (max-width:480px){.modes button{font-size:16px;padding:10px 12px}.kfacts,.scard p{font-size:16px}}
+@media (max-width:480px){.modes button{font-size:16px;padding:10px 12px;min-height:44px}.modes button small{display:none}.modes{margin-bottom:16px}.kfacts,.scard p{font-size:16px}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 <style>body{padding-top:env(safe-area-inset-top,0px);padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-bottom:max(48px,env(safe-area-inset-bottom,0px))}</style>
@@ -831,25 +831,29 @@ function renderReady(){
   const fbN=fbItems().length, hasCards=c=>cardsFor().some(k=>k.c===c);
   let next=null;
   if(R.last2.length<2) next={t:`Ta ${R.last2.length?'én prøveeksamen til':'en prøveeksamen'}`,a:'go'};
-  else if(R.stale) next={t:'Ta en ny prøveeksamen for å oppdatere anslaget',a:'go'};
+  else if(R.stale) next={t:'Ta en ny prøveeksamen',a:'go'};
   else if(R.weak.length) next=hasCards(R.weak[0])?{t:`Studer ${lc(R.weak[0])}`,a:'study',c:R.weak[0]}:{t:`Øv på ${lc(R.weak[0])}`,a:'topic',c:R.weak[0]};
-  else if(!R.dataOk) next={t:`Øv på ${lc(R.short[0]||R.lowest)} for å se nye spørsmål`,a:'topic',c:R.short[0]||R.lowest};
+  else if(!R.dataOk) next={t:`Øv på ${lc(R.short[0]||R.lowest)}`,a:'topic',c:R.short[0]||R.lowest};
   else if(fbN) next={t:`Øv på feilbanken (${fbN})`,a:'fb'};
   else if(!R.exOk) next={t:'Ta en ny prøveeksamen',a:'go'};
   else if(R.pp<RD_READY) next={t:`Øv på ${lc(R.lowest)}`,a:'topic',c:R.lowest};
   el.innerHTML=`<section class="panel start-body status rs-${st[0]}" aria-labelledby="h-status">
     <div class="rhead"><div><span class="kicker">Status</span><h2 id="h-status">${st[1]}</h2></div>
       <span class="dots" role="img" aria-label="${n} av ${crit.length} kriterier oppfylt">${crit.map(c=>`<i class="${c.ok?'on':''}"></i>`).join('')}</span></div>
-    <p class="rchance">Beregnet beståttsjanse: <b>${band}</b> <span>· basert på ${nq(R.nNew)}</span></p>
-    ${R.stale?`<p class="rstale">Det er ${R.ageDays} dager siden du sist øvde på denne prøven. Eldre svar teller mindre, så anslaget er mer usikkert enn resultatene dine tilsier.</p>`:''}
-    ${next?`<div class="rnext"><span>Neste steg:</span> ${next.a==='go'?`<b>${esc(next.t)}</b>`:`<button class="btn ghost small" id="rnext">${esc(next.t)}</button>`}</div>`:''}
+    <p class="rchance"><span>Beregnet beståttsjanse: <b>${band}</b></span><button type="button" class="linkbtn" id="toResults">Se resultater</button></p>
+    ${R.stale?`<p class="rstale">Sist øvd for ${R.ageDays} dager siden. Eldre svar teller mindre, så anslaget er usikkert.</p>`:''}
+    ${next?`<div class="rnext"><span>Neste steg:</span> <button class="btn ghost small" id="rnext">${esc(next.t)}</button></div>`:''}
     <details class="more"><summary>Se kriteriene · ${n} av ${crit.length} oppfylt</summary>
       <ul class="crit">${crit.map(c=>`<li class="${c.ok?'ok':''}"><span class="ci" aria-hidden="true">${c.ok?'✓':''}</span><span>${esc(c.t)}<small>${esc(c.v)}</small></span><span class="sr">${c.ok?'Oppfylt':'Ikke oppfylt'}</span></li>`).join('')}</ul>
       <p class="note">Beståttsjansen regnes ut fra svarene dine på spørsmål du ser for første gang, fordi de ligner mest på eksamen. Nyere svar teller mer, og med få svar er anslaget forsiktig. Det er et anslag, ikke en garanti. Den ekte prøven har andre formuleringer.</p>
     </details>
   </section>`;
+  const tr=document.getElementById('toResults');
+  if(tr) tr.onclick=()=>{const r=document.getElementById('results'), h=document.getElementById('h-results'); if(!r||r.hidden) return;
+    r.scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});
+    if(h){h.tabIndex=-1;h.focus({preventScroll:true})}};
   const b=document.getElementById('rnext');
-  if(b) b.onclick=()=>{if(next.a==='study')studyCategory(next.c);else if(next.a==='fb')startFb();else if(next.a==='topic')startTopic(next.c)};
+  if(b) b.onclick=()=>{if(next.a==='go'){const g=document.getElementById('go');if(g)g.click()}else if(next.a==='study')studyCategory(next.c);else if(next.a==='fb')startFb();else if(next.a==='topic')startTopic(next.c)};
 }
 
 // ---------- Meld feil ----------
@@ -945,6 +949,7 @@ function startView(){
   ${TFLASH?`<div class="flash ${TFLASH.ok?'ok':''}" role="status"><b>${esc(TFLASH.title)}</b> ${esc(TFLASH.text)}</div>`:''}
   <div id="newhint"></div>
   <div class="tstack">
+  <div id="ready"></div>
   <section class="panel start-body" aria-labelledby="h-exam">
     <h2 id="h-exam">Prøveeksamen</h2>
     <ul class="meta" aria-label="Om prøven">
@@ -955,7 +960,6 @@ function startView(){
     <p>Spørsmålene trekkes fra ${nBank} oppgaver, fordelt på alle tema. Spørsmål du har sett mange ganger, kommer sjeldnere, og regneoppgavene får nye tall hver gang.</p>
     <div><button class="btn" id="go">Start prøveeksamen</button></div>
   </section>
-  <div id="ready"></div>
   <section class="panel start-body" aria-labelledby="h-practice">
     <h2 id="h-practice">Øv</h2>
     <div id="fb"></div>
