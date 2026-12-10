@@ -312,6 +312,17 @@ details.more[open]>summary{margin-bottom:8px}
 .inst-t li::marker{color:var(--muted);font-variant-numeric:tabular-nums}
 .inst-t p.inst-note{font-size:13px;margin-top:8px}
 .inst .row{grid-column:1/-1;display:flex;gap:8px;flex-wrap:wrap}
+.insti{position:relative;margin-bottom:20px;border:1px solid var(--line);border-radius:12px;background:var(--surface)}
+.insti summary{display:flex;align-items:center;gap:12px;min-height:56px;padding:9px 48px 9px 12px;cursor:pointer;list-style:none}
+.insti summary::-webkit-details-marker{display:none}
+.insti summary:focus-visible,.insti .instx:focus-visible{outline:3px solid var(--sky);outline-offset:-3px;border-radius:12px}
+.insti summary img{border-radius:8px;flex:none}
+.insti summary b{display:block;font:600 16px/1.25 var(--display)}
+.insti summary small{display:block;font-size:13px;line-height:1.4;color:var(--muted)}
+.insti summary u{color:var(--sky);text-underline-offset:2px;white-space:nowrap}
+.insti[data-open] summary u{display:none}
+.insti .inst-t{padding:0 14px 14px}
+.insti .instx{position:absolute;top:6px;right:2px;width:44px;height:44px;border:0;background:none;color:var(--muted);font-size:20px;line-height:1;cursor:pointer}
 .ico{vertical-align:-3px;color:var(--sky)}
 @media (max-width:480px){.modes button{font-size:16px;padding:10px 12px;min-height:44px}.modes button small{display:none}.modes{margin-bottom:16px}.kfacts,.scard p{font-size:16px}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
@@ -506,19 +517,23 @@ const iosBrowser=()=>/FBAN|FBAV|FB_IAB|Instagram|LinkedInApp|Snapchat|Line\/|GSA
   :/CriOS/.test(UA)?'chrome':/FxiOS|EdgiOS|OPiOS|OPT\//.test(UA)?'other':'safari';
 const MORE_SVG='<svg class="ico" viewBox="0 0 24 24" width="18" height="18" role="img" aria-label="Mer-knappen (tre prikker)"><circle cx="5" cy="12" r="2" fill="currentColor"/><circle cx="12" cy="12" r="2" fill="currentColor"/><circle cx="19" cy="12" r="2" fill="currentColor"/></svg>';
 function iosSteps(){
-  const host=esc(location.host||'droneteori.app'), keep=HIST&&HIST.length?'<p class="inst-note">Resultatene dine blir ikke med automatisk til appen. Flytt dem under «Lagring og data».</p>':'';
+  const host=esc(location.host||'droneteori.app'), res=!!(HIST&&HIST.length);
+  // Har brukeren resultater, er kopiering første steg og innliming siste, for appen har eget lager
+  const cp='<button type="button" class="linkbtn" id="instCopy">Kopier resultatene</button><span id="instMsg" role="status"></span>';
+  const why=res?'<p>Nettleseren kan slette resultatene hvis du ikke er innom på sju dager. Det skjer ikke i appen.</p>':'';
+  const first=res?`<li>${cp}</li>`:'', last=res?'<li>Åpne appen og velg «Lim inn resultatene».</li>':'';
   switch(iosBrowser()){
     case 'inapp': return {t:'Åpne siden i Safari først',h:`<p>Siden er åpnet inne i en annen app, og der kan den ikke legges på hjemskjermen. Åpne menyen i appen, velg «Åpne i Safari» (eller «Åpne i nettleser»), og følg tipset der.</p>`};
-    case 'chrome': return {t:'Legg Droneteori på hjemskjermen',h:`<ol>
+    case 'chrome': return {t:'Legg Droneteori på hjemskjermen',h:`${why}<ol>${first}
       <li>Trykk på Del-knappen ${SHARE_SVG} til høyre i adressefeltet øverst. Ser du ikke adressefeltet, ruller du litt opp.</li>
       <li>Velg «Legg til på Hjem-skjerm».</li>
-      <li>Trykk «Legg til».</li></ol>${keep}`};
-    case 'other': return {t:'Legg Droneteori på hjemskjermen',h:`<p>Åpne Del-menyen ${SHARE_SVG} i nettleseren og velg «Legg til på Hjem-skjerm». Finner du ikke valget, åpner du ${host} i Safari og legger den til derfra.</p>${keep}`};
-    default: return {t:'Legg Droneteori på hjemskjermen',h:`<ol>
+      <li>Trykk «Legg til».</li>${last}</ol>`};
+    case 'other': return {t:'Legg Droneteori på hjemskjermen',h:`${why}${res?`<p>${cp} først, og lim dem inn når du åpner appen.</p>`:''}<p>Åpne Del-menyen ${SHARE_SVG} i nettleseren og velg «Legg til på Hjem-skjerm». Finner du ikke valget, åpner du ${host} i Safari og legger den til derfra.</p>`};
+    default: return {t:'Legg Droneteori på hjemskjermen',h:`${why}<ol>${first}
       <li>Trykk på ${MORE_SVG} ved adressefeltet og velg «Del». Ser du Del-knappen ${SHARE_SVG} direkte, trykker du på den.</li>
       <li>Bla ned i listen og velg «Legg til på Hjem-skjerm».</li>
-      <li>Trykk «Legg til».</li></ol>
-      <p class="inst-note">Mangler valget? Da er siden trolig åpnet inne i en annen app. Åpne den i Safari først.</p>${keep}`};
+      <li>Trykk «Legg til».</li>${last}</ol>
+      <p class="inst-note">Mangler valget? Da er siden trolig åpnet inne i en annen app. Åpne den i Safari først.</p>`};
   }
 }
 const canInstall=()=>PWA&&!isStandalone()&&(!!instEvt||isIOS);
@@ -529,18 +544,29 @@ function renderInstall(){
   const st=instGet(), later=st.s==='later'&&Date.now()-st.ts<30*864e5, show=canInstall()&&st.s!=='done'&&!later;
   const foot=document.querySelector('.foot'); let lk=document.getElementById('instShow');
   if(foot&&canInstall()&&!show&&!lk){foot.insertAdjacentHTML('beforeend','<p><button type="button" class="linkbtn" id="instShow">Slik legger du Droneteori på hjemskjermen</button></p>');lk=document.getElementById('instShow');
-    lk.onclick=()=>{instPut('');renderInstall();const i=document.getElementById('inst');if(i)i.scrollIntoView({block:'start',behavior:'smooth'})}}
+    lk.onclick=()=>{instPut('');renderInstall();const i=document.getElementById('inst'), d=i&&i.querySelector('details');if(d)d.open=true;if(i)i.scrollIntoView({block:'start',behavior:'smooth'})}}
   else if(lk&&show) lk.parentNode.remove();
   if(!show){el.innerHTML='';return}
-  const ios=!instEvt, k=ios?iosSteps():null;
+  const on=(x,f)=>{const e=document.getElementById(x);if(e)e.onclick=f};
+  if(!instEvt){
+    // iOS: én linje som kan åpnes, så oppskriften ikke tar plass før noen vil se den
+    const k=iosSteps(), inapp=iosBrowser()==='inapp', res=HIST&&HIST.length;
+    el.innerHTML=`<div class="insti" role="region" aria-label="Installer Droneteori"><details>
+      <summary><img src="icons/icon-192.png" alt="" width="36" height="36"><span><b>${res?'Ta vare på resultatene dine':k.t}</b><small>${inapp?'Da kan du installere den.':res?'Installer appen.':'Virker også uten nett.'} <u>Vis hvordan</u></small></span></summary>
+      <div class="inst-t">${k.h}</div></details>
+      <button type="button" class="instx" id="instX" aria-label="Skjul">✕</button></div>`;
+    const d=el.querySelector('details'); d.ontoggle=()=>d.parentNode.toggleAttribute('data-open',d.open);
+    on('instX',()=>{instPut('later');renderInstall()});
+    on('instCopy',()=>{const say=t=>{document.getElementById('instMsg').textContent=t};
+      copyText(exportText()).then(()=>say(' ✓ Kopiert'),()=>say(' Kunne ikke kopiere. Bruk «Lagring og data» nederst på siden.'))});
+    return;
+  }
   el.innerHTML=`<div class="inst" role="region" aria-label="Installer Droneteori">
     <img src="icons/icon-192.png" alt="" width="48" height="48">
-    <div class="inst-t"><b>${ios?k.t:'Legg Droneteori på hjemskjermen'}</b>
-      ${ios?k.h:'<p>Da åpnes Droneteori som en app, rett fra hjemskjermen. Den fungerer også uten nett.</p>'}</div>
-    <div class="row">${ios?'<button class="btn small" id="instOk">Skjønner</button>':'<button class="btn small" id="instGo">Installer</button><button class="btn ghost small" id="instNo">Ikke nå</button>'}</div>
+    <div class="inst-t"><b>Legg Droneteori på hjemskjermen</b>
+      <p>Da åpnes Droneteori som en app, rett fra hjemskjermen. Den fungerer også uten nett.</p></div>
+    <div class="row"><button class="btn small" id="instGo">Installer</button><button class="btn ghost small" id="instNo">Ikke nå</button></div>
   </div>`;
-  const on=(x,f)=>{const e=document.getElementById(x);if(e)e.onclick=f};
-  on('instOk',()=>{instPut('done');renderInstall()});
   on('instNo',()=>{instPut('later');renderInstall()});
   on('instGo',()=>{const ev=instEvt;instEvt=null;ev.prompt();ev.userChoice.then(c=>{instPut(c.outcome==='accepted'?'done':'later');renderInstall()}).catch(()=>renderInstall())});
 }
@@ -896,20 +922,33 @@ function importText(txt){
   loadHist();
   return [true,`La til ${add.length} ${add.length===1?'resultat':'resultater'}${valid.length-add.length?`. ${valid.length-add.length} fantes fra før`:''}.`];
 }
+const copyText=t=>navigator.clipboard&&navigator.clipboard.writeText?navigator.clipboard.writeText(t):Promise.reject();
+const exportName=()=>{const d=new Date(),p=x=>String(x).padStart(2,'0');return `droneteori-fremgang-${d.getFullYear()}-${p(d.getMonth()+1)}-${p(d.getDate())}.json`};
+const exportFile=()=>new File([exportText()],exportName(),{type:'application/json'});
+// Delingsmenyen (AirDrop, Meldinger, Filer …) erstatter nedlasting på iPhone og iPad
+const canShareFile=()=>{try{return isIOS&&!!navigator.canShare&&navigator.canShare({files:[exportFile()]})}catch(e){return false}};
+// Lim inn resultater som er kopiert i nettleseren, i en nyinstallert app
+function pasteResults(){
+  const manual=()=>{const x=document.getElementById('xpa'), p=x&&x.closest('details'); if(!x) return; if(p)p.open=true; x.click(); x.scrollIntoView({block:'center'})};
+  if(!(navigator.clipboard&&navigator.clipboard.readText)){manual();return}
+  navigator.clipboard.readText().then(t=>{const r=importText(t);TFLASH={ok:r[0],title:r[0]?'Import fullført.':'Fant ingen resultater å lime inn.',text:r[0]?r[1]:'Kopier dem i nettleseren først, og prøv igjen.'};startView()},manual);
+}
 function renderXfer(){
   const el=document.getElementById('xfer'); if(!el) return;
   if(!EXPORT||!dbRef){el.innerHTML='';return}
+  const share=canShareFile();
   el.innerHTML=`<div class="xfer"><h3 class="sub">Flytt til en annen enhet</h3>
-    <p>Last ned en fil eller kopier teksten, og importer den i nettleseren eller appen på den andre enheten. Det du importerer, legges til det som finnes fra før.</p>
-    <div class="row"><button class="btn ghost small" id="xdl">Last ned fil</button><button class="btn ghost small" id="xcp">Kopier som tekst</button><button class="btn ghost small" id="xim">Importer fil</button><button class="btn ghost small" id="xpa">Lim inn tekst</button></div>
+    <p>${share?'Del en fil':'Last ned en fil'} eller kopier teksten, og importer den i nettleseren eller appen på den andre enheten. Det du importerer, legges til det som finnes fra før.</p>
+    <div class="row"><button class="btn ghost small" id="xdl">${share?'Del fil':'Last ned fil'}</button><button class="btn ghost small" id="xcp">Kopier som tekst</button><button class="btn ghost small" id="xim">Importer fil</button><button class="btn ghost small" id="xpa">Lim inn tekst</button></div>
     <input type="file" id="xfile" accept=".json,application/json,text/plain" hidden>
     <div id="xpaste" hidden><textarea id="xta" rows="4" placeholder="Lim inn teksten fra den andre enheten" aria-label="Tekst som skal importeres"></textarea><div><button class="btn small" id="xgo">Importer teksten</button></div></div>
     <p class="note" id="xmsg" role="status"></p></div>`;
   const $=id=>document.getElementById(id), msg=t=>{$('xmsg').textContent=t};
   const done=r=>{if(r[0]){TFLASH={ok:true,title:'Import fullført.',text:r[1]};startView()}else msg(r[1])};
-  $('xdl').onclick=()=>{try{const d=new Date(),p=x=>String(x).padStart(2,'0');const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([exportText()],{type:'application/json'}));a.download=`droneteori-fremgang-${d.getFullYear()}-${p(d.getMonth()+1)}-${p(d.getDate())}.json`;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500);msg('Filen er lastet ned.')}catch(e){msg('Kunne ikke laste ned. Bruk «Kopier som tekst» i stedet.')}};
+  const download=()=>{try{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([exportText()],{type:'application/json'}));a.download=exportName();document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500);msg('Filen er lastet ned.')}catch(e){msg('Kunne ikke laste ned. Bruk «Kopier som tekst» i stedet.')}};
+  $('xdl').onclick=()=>{if(!share){download();return} navigator.share({files:[exportFile()]}).catch(e=>{if(e.name!=='AbortError')download()})};
   $('xcp').onclick=()=>{const t=exportText();const fb=()=>{$('xpaste').hidden=false;$('xta').value=t;$('xta').select();msg('Kopier teksten i feltet manuelt.')};
-    if(navigator.clipboard&&navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(()=>msg('Kopiert. Lim inn teksten på den andre enheten.'),fb); else fb()};
+    copyText(t).then(()=>msg('Kopiert. Lim inn teksten på den andre enheten.'),fb)};
   $('xim').onclick=()=>$('xfile').click();
   $('xfile').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>done(importText(String(r.result)));r.onerror=()=>msg('Kunne ikke lese filen.');r.readAsText(f)};
   $('xpa').onclick=()=>{$('xpaste').hidden=false;$('xta').value='';$('xta').focus()};
@@ -1161,8 +1200,9 @@ function bindExamMenu(){
 function renderNewHint(){
   const el=document.getElementById('newhint'); if(!el) return;
   const isNew=noId||(HIST&&!HIST.length);
-  el.innerHTML=isNew?`<div class="newhint"><b>Ny her?</b> Ta en prøveeksamen for å se hvor du står, eller lær emne for emne i <button type="button" class="linkbtn" id="toStudy">studiemodus</button>.</div>`:'';
+  el.innerHTML=isNew?`<div class="newhint"><b>Ny her?</b> Ta en prøveeksamen for å se hvor du står, eller lær emne for emne i <button type="button" class="linkbtn" id="toStudy">studiemodus</button>.${dbRef&&isIOS&&isStandalone()?' Har du øvd i nettleseren? <button type="button" class="linkbtn" id="toPaste">Lim inn resultatene</button>.':''}</div>`:'';
   const b=document.getElementById('toStudy'); if(b) b.onclick=()=>{setMode('study');startView()};
+  const p=document.getElementById('toPaste'); if(p) p.onclick=pasteResults;
 }
 // Gå fra et resultat rett til emnekortene for et tema
 function studyCategory(cat){
@@ -1327,10 +1367,15 @@ function resultView(){
 }
 // Spørsmålene og emnekortene ligger i egne filer ved siden av denne fila.
 const arr=(d,k)=>Array.isArray(d)?d:(d&&Array.isArray(d[k])?d[k]:null);
+// Ett nytt forsøk: en forespørsel kan gå tapt idet service workeren tas i bruk
+function getJson(url,again=true){
+  return fetch(url).then(r=>{if(!r.ok)throw new Error(r.status);return r.json()})
+    .catch(e=>{if(!again)throw e;return new Promise(ok=>setTimeout(ok,400)).then(()=>getJson(url,false))});
+}
 function loadQ(){
   Promise.all([
-    fetch(QURL).then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}),
-    fetch(CURL).then(r=>r.ok?r.json():null).catch(()=>null)
+    getJson(QURL),
+    getJson(CURL).catch(()=>null)
   ]).then(([d,c])=>{
     const q=arr(d,'questions'); if(!q||!q.length) throw new Error('tom');
     Q=q; CARDS=arr(c,'cards')||[]; Q.forEach(x=>{QTXT[x.q]=x.id});
